@@ -24,6 +24,7 @@ import SecMento3DBackground from "../components/SecMento3DBackground";
 import ServicesHero from "../components/ServicesHero";
 import service1Img from "../assets/services-1.svg";
 import service2Img from "../assets/service-2.svg";
+import OnboardingStepsSection from "../components/OnboardingStepsSection";
 
 const figtreeStyle = { fontFamily: "'Figtree', sans-serif" };
 
@@ -329,69 +330,8 @@ export default function Services() {
         <IntegrationsSection />
 
         {/* ================= SECTION 4: INTERACTIVE 3-STEP FLOW ================= */}
-        <section className="py-14 lg:py-20 bg-white/75 backdrop-blur-[1px]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={fadeInUp}
-              className="text-center max-w-2xl mx-auto mb-10"
-            >
-              <p className="text-xs font-bold uppercase tracking-widest text-sky-600 mb-1.5">
-                Simple Onboarding
-              </p>
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-slate-900">
-                Launch smoothly in{" "}
-                <span className="text-sky-600">3 simple steps</span>
-              </h2>
-            </motion.div>
+<OnboardingStepsSection/>
 
-            <div className="grid md:grid-cols-3 gap-5">
-              {processSteps.map((item, idx) => {
-                const isActive = activeStep === idx;
-                return (
-                  <motion.div
-                    key={item.step}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.4, delay: idx * 0.08 }}
-                    whileHover={{ y: -4 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => setActiveStep(idx)}
-                    className={`relative p-6 rounded-3xl border backdrop-blur-md cursor-pointer transition-all overflow-hidden ${
-                      isActive
-                        ? "bg-white/95 border-sky-400 shadow-lg ring-2 ring-sky-100"
-                        : "bg-white/90 border-sky-100 hover:border-sky-300 shadow-sm"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="activeProcessTopBar"
-                        className="absolute top-0 left-0 right-0 h-1 bg-sky-600"
-                      />
-                    )}
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-11 h-11 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center">
-                        {item.icon}
-                      </div>
-                      <span className="text-2xl font-extrabold text-sky-200">
-                        {item.step}
-                      </span>
-                    </div>
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1.5">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
 
         {/* ================= SECTION 5: COMPACT service-2.svg LEFT + TEXT RIGHT ================= */}
         <section className="py-14 lg:py-20 bg-gradient-to-b from-sky-50/70 to-white/80 backdrop-blur-[1px] border-t border-sky-100/80">

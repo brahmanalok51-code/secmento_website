@@ -24,6 +24,7 @@ import FrameworksSection from "../components/home/FrameworksSection";
 import AiCopilotSection from "../components/home/AiCopilotSection";
 import MetricsBandSection from "../components/home/MetricsBandSection";
 import CtaBannerSection from "../components/home/CtaBannerSection";
+import AuditWorkflowSection from "../components/AuditWorkflowSection";
 import AuditAutomationSection from "../components/home/AuditAutomationSection";
 
 const fadeInUp = {
@@ -152,100 +153,7 @@ export default function Home() {
         <FrameworksSection />
 
         {/* ================= INTERACTIVE AUDIT WORKFLOW SWITCHER ================= */}
-        <section
-          data-scroll-depth
-          className="py-10 lg:py-12 bg-gradient-to-b from-white/75 via-sky-50/70 to-white/80 backdrop-blur-[1px]"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.25 }}
-              variants={fadeInUp}
-              className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6"
-            >
-              <div>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-sky-200/80 text-[#0369a1] text-xs font-bold shadow-sm mb-2.5">
-                  <ClipboardCheck className="w-4 h-4 text-[#0284c7]" />
-                  Interactive Audit Deck
-                </div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-                  Switch stages, inspect{" "}
-                  <span className="text-[#0284c7]">live assurance</span>
-                </h2>
-                <p className="mt-1.5 text-slate-600 max-w-2xl text-sm sm:text-base">
-                  {currentPillar.summary}
-                </p>
-              </div>
-
-              {/* Interactive Stage Buttons */}
-              <div className="flex flex-wrap gap-2 bg-white/90 backdrop-blur-md p-1.5 rounded-full border border-sky-100 shadow-sm w-fit">
-                {auditPillars.map((pillar) => {
-                  const isSelected = pillar.id === activePillar;
-                  return (
-                    <button
-                      key={pillar.id}
-                      type="button"
-                      onClick={() => setActivePillar(pillar.id)}
-                      className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                        isSelected
-                          ? "text-white"
-                          : "text-slate-700 hover:text-[#0369a1]"
-                      }`}
-                    >
-                      {isSelected && (
-                        <motion.span
-                          layoutId="auditPillarActiveTab"
-                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                          className="absolute inset-0 rounded-full bg-[#0284c7] shadow-sm -z-10"
-                        />
-                      )}
-                      {pillar.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentPillar.id}
-                initial={{ opacity: 0, y: 16, rotateX: 6 }}
-                animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                exit={{ opacity: 0, y: -12, rotateX: -6 }}
-                transition={{ duration: 0.32, ease: "easeOut" }}
-                style={{ perspective: "1200px" }}
-                className="grid md:grid-cols-3 gap-5"
-              >
-                {currentPillar.cards.map((card, idx) => (
-                  <motion.div
-                    key={card.title}
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: idx * 0.06 }}
-                    whileHover={{ y: -6 }}
-                    className="rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 p-5 shadow-[0_18px_42px_-24px_rgba(15,23,42,0.22)] hover:border-sky-300 transition-all"
-                  >
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="w-11 h-11 rounded-2xl bg-sky-50 border border-sky-100 grid place-items-center">
-                        {card.icon}
-                      </div>
-                      <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">
-                        {card.meta}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-extrabold text-slate-900">
-                      {card.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
-                      {card.detail}
-                    </p>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </section>
+<AuditWorkflowSection/>
 
         {/* ================= SECTION 2: AUDIT AUTOMATION ================= */}
         <AuditAutomationSection />

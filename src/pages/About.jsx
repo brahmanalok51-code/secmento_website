@@ -324,56 +324,88 @@ export default function About() {
 
         <WhySecMentoSection />
 
-        {/* ================= SECTION 3: CORE VALUES ================= */}
-        <section className="py-16 bg-sky-50/70 backdrop-blur-[1px] border-y border-sky-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={fadeInUp}
-              className="text-center max-w-2xl mx-auto mb-10"
-            >
-              <p className="text-xs font-bold uppercase tracking-widest text-sky-600 mb-1.5">
-                What Drives Us
-              </p>
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-slate-900">
-                Core values behind <span className="text-sky-600">SecMento</span>
-              </h2>
-              <p className="mt-2 text-slate-600 text-sm sm:text-base">
-                The principles that guide every line of code we ship and every
-                partnership we build.
-              </p>
-            </motion.div>
+{/* ================= SECTION 3: CORE VALUES (3D FLIP ON HOVER) ================= */}
+<section
+  className="py-16 bg-sky-50/70 backdrop-blur-[1px] border-y border-sky-100"
+  style={{ fontFamily: "'Figtree', sans-serif" }}
+>
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+      variants={fadeInUp}
+      className="text-center max-w-2xl mx-auto mb-10"
+    >
+      <p className="text-xs font-bold uppercase tracking-widest text-sky-600 mb-1.5">
+        What Drives Us
+      </p>
+      <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-slate-900">
+        Core values behind <span className="text-sky-600">SecMento</span>
+      </h2>
+      <p className="mt-2 text-slate-600 text-sm sm:text-base">
+        The principles that guide every line of code we ship and every
+        partnership we build.
+      </p>
+    </motion.div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {values.map((val, idx) => (
-                <motion.div
-                  key={val.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: idx * 0.06 }}
-                  whileHover={{ y: -6 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="p-6 rounded-3xl bg-white/92 backdrop-blur-md border border-sky-100 shadow-sm hover:shadow-xl hover:border-sky-300 transition-all group cursor-pointer"
-                >
-                  <div className="w-11 h-11 rounded-2xl bg-sky-50 flex items-center justify-center mb-4 group-hover:bg-sky-600 transition-colors">
-                    <div className="group-hover:[&>svg]:text-white transition-colors">
-                      {val.icon}
-                    </div>
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-1.5 group-hover:text-sky-700 transition-colors">
-                    {val.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {val.desc}
-                  </p>
-                </motion.div>
-              ))}
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {values.map((val, idx) => (
+        <motion.div
+          key={val.title}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.4, delay: idx * 0.06 }}
+          className="group h-[230px] cursor-pointer [perspective:1100px]"
+        >
+          {/* Inner 3D Rotating Wrapper */}
+          <div className="relative w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
+            {/* FRONT FACE */}
+            <div className="absolute inset-0 p-6 rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 shadow-sm flex flex-col justify-between [backface-visibility:hidden]">
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center mb-4">
+                  {val.icon}
+                </div>
+                <h3 className="text-lg font-bold text-slate-900">
+                  {val.title}
+                </h3>
+                <p className="mt-1.5 text-xs text-slate-500 line-clamp-2">
+                  {val.short || "Hover to explore how we practice this value."}
+                </p>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-600">
+                <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+                Hover to flip
+              </div>
+            </div>
+
+            {/* BACK FACE (Reveals full details on hover) */}
+            <div className="absolute inset-0 p-6 rounded-3xl bg-gradient-to-br from-sky-600 via-sky-700 to-cyan-700 text-white border border-sky-400/40 shadow-[0_20px_45px_-16px_rgba(2,132,199,0.5)] flex flex-col justify-between [transform:rotateY(180deg)] [backface-visibility:hidden]">
+              <div>
+                <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-sky-100 mb-2">
+                  <span>0{idx + 1}</span>
+                  <span>·</span>
+                  <span>{val.title}</span>
+                </div>
+                <p className="text-xs sm:text-[13.5px] text-white/95 leading-relaxed">
+                  {val.desc}
+                </p>
+              </div>
+
+              <div className="pt-3 border-t border-white/20 flex items-center justify-between text-[11px] font-medium text-sky-100">
+                <span>SecMento Principle</span>
+                <span>{val.tag || "Always-on"}</span>
+              </div>
             </div>
           </div>
-        </section>
+        </motion.div>
+      ))}
+    </div>
+  </div>
+</section>
+
 
         {/* ================= SECTION 4: INTERACTIVE TIMELINE ================= */}
         <section className="py-16 lg:py-20 bg-white/75 backdrop-blur-[1px]">
