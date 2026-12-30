@@ -1,323 +1,314 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
-  ClipboardCheck,
   ShieldCheck,
-  FileSearch,
-  Layers,
-  Activity,
-  Lock,
+  ClipboardList,
+  FolderKanban,
+  Scale,
+  Handshake,
+  ShieldAlert,
+  LockKeyhole,
+  ChevronLeft,
+  ChevronRight,
   CheckCircle2,
-  ArrowUpRight,
 } from "lucide-react";
 
-const AUDIT_CARDS = [
+const SECURITY_CARDS = [
   {
     id: 1,
-    stage: "planning",
-    title: "Control Mapping",
-    meta: "ISO 27001 · SOC 2",
-    shortLabel: "Mapping",
+    badge: "📋 Continuous Controls",
+    title: "Continuous Controls Monitoring",
     detail:
-      "Automatically map internal policies and cloud controls across ISO 27001, SOC 2 Type II, GDPR, and India DPDP frameworks without duplicating spreadsheet work.",
-    highlights: ["Cross-framework reuse", "Gap detection alerts"],
-    icon: Layers,
+      "Re-test controls on a schedule with automated and manual checks. Live pass/fail status and drift alerts keep you inspection-ready, and missing evidence never counts as a pass.",
+    tag: "Inspection-Ready",
+    icon: ClipboardList,
     image:
-      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
   },
   {
     id: 2,
-    stage: "evidence",
-    title: "Evidence Vault",
-    meta: "Versioned · Vaulted",
-    shortLabel: "Evidence",
+    badge: "🗂️ Audits & Findings",
+    title: "Audits & Gap Findings",
     detail:
-      "Centralize screenshots, system logs, and signed approvals in a timestamped vault with full version history, retention rules, and zero last-minute chases.",
-    highlights: ["Immutable audit trail", "Instant link sharing"],
-    icon: Lock,
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    id: 3,
-    stage: "evidence",
-    title: "Automated Testing",
-    meta: "Continuous CCM",
-    shortLabel: "Testing",
-    detail:
-      "Run scheduled control checks directly against your cloud, identity, and repository signals to catch policy drift before external auditors arrive.",
-    highlights: ["Daily health checks", "Auto-remediation tasks"],
-    icon: Activity,
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    id: 4,
-    stage: "planning",
-    title: "Risk Assessment",
-    meta: "BIA · Risk Register",
-    shortLabel: "Risk",
-    detail:
-      "Score likelihood and business impact inside a living risk register linked directly to compensating controls, mitigation owners, and executive due dates.",
-    highlights: ["Heat-map scoring", "Owner accountability"],
-    icon: FileSearch,
-    image:
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    id: 5,
-    stage: "signoff",
-    title: "Reviewer Sign-Off",
-    meta: "Human-in-the-loop",
-    shortLabel: "Review",
-    detail:
-      "Route completed evidence packs through structured maker-checker reviews so every control is formally verified with comments and timestamps.",
-    highlights: ["Multi-level approval", "Comment threads"],
-    icon: ShieldCheck,
+      "Plan internal and external audits, sample versioned evidence, and record findings. Every gap becomes a tracked action with an owner and due date, followed to verified closure.",
+    tag: "Verified Closure",
+    icon: FolderKanban,
     image:
       "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
   },
   {
-    id: 6,
-    stage: "signoff",
-    title: "Audit-Ready Packs",
-    meta: "One-Click Export",
-    shortLabel: "Exports",
+    id: 3,
+    badge: "⚖️ Risk & BIA",
+    title: "Risk Register & BIA",
     detail:
-      "Generate clean, auditor-friendly evidence bundles and executive assurance summaries in one click—making internal and external walkthroughs effortless.",
-    highlights: ["PDF & ZIP exports", "Read-only auditor view"],
-    icon: ClipboardCheck,
+      "Maintain a scored risk register with treatments and owners, and run Business Impact Analysis to rank processes by criticality and recovery priority.",
+    tag: "Prioritised Recovery",
+    icon: Scale,
     image:
-      "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    id: 4,
+    badge: "🤝 Vendor Risk",
+    title: "Third-Party Risk (TPRM)",
+    detail:
+      "Onboard, assess and score vendors, then monitor them continuously. Inherent vs residual risk is tracked to closure with questionnaires and reassessments.",
+    tag: "Continuous Scoring",
+    icon: Handshake,
+    image:
+      "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    id: 5,
+    badge: "🛡️ Cloud & AppSec",
+    title: "Vulnerability & Cloud Security",
+    detail:
+      "Scan assets and web apps and pull cloud posture (CSPM) from AWS, Azure and GCP. Findings are prioritised and driven to remediation on an SLA.",
+    tag: "SLA Remediated",
+    icon: ShieldAlert,
+    image:
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    id: 6,
+    badge: "🔐 Privacy GRC",
+    title: "Privacy by Design",
+    detail:
+      "Run GDPR & India DPDP programs end to end: data-subject requests, records of processing, DPIA, transfers, consent and breach handling.",
+    tag: "GDPR & DPDP",
+    icon: LockKeyhole,
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
   },
 ];
 
-const STAGE_TABS = [
-  { id: "all", label: "All 6 Stages" },
-  { id: "planning", label: "Planning" },
-  { id: "evidence", label: "Evidence" },
-  { id: "signoff", label: "Sign-Off" },
-];
-
 export default function AuditWorkflowSection() {
-  const [activeStage, setActiveStage] = useState("all");
-  const [hoveredId, setHoveredId] = useState(AUDIT_CARDS[0].id);
+  const [activeIndex, setActiveIndex] = useState(1);
+  const total = SECURITY_CARDS.length;
 
-  const visibleCards =
-    activeStage === "all"
-      ? AUDIT_CARDS
-      : AUDIT_CARDS.filter((c) => c.stage === activeStage);
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  };
 
-  const handleStageChange = (stageId) => {
-    setActiveStage(stageId);
-    const nextCards =
-      stageId === "all"
-        ? AUDIT_CARDS
-        : AUDIT_CARDS.filter((c) => c.stage === stageId);
-    if (nextCards.length > 0) {
-      setHoveredId(nextCards[0].id);
-    }
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % total);
+  };
+
+  const getOffset = (idx) => {
+    let diff = idx - activeIndex;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
   };
 
   return (
     <section
       data-scroll-depth
-      className="relative py-16 lg:py-20 overflow-hidden bg-gradient-to-b from-white via-sky-50/65 to-white"
+      className="relative py-20 lg:py-24 overflow-hidden bg-gradient-to-b from-white via-sky-50/60 to-white"
       style={{ fontFamily: "'Figtree', sans-serif" }}
     >
-      {/* Soft Ambient Background Glows */}
-      <div className="pointer-events-none absolute top-10 left-[5%] w-72 h-72 rounded-full bg-sky-200/30 blur-[100px]" />
-      <div className="pointer-events-none absolute bottom-10 right-[6%] w-80 h-80 rounded-full bg-cyan-200/25 blur-[110px]" />
+      {/* Subtle Ambient Light Glows */}
+      <div className="pointer-events-none absolute top-12 left-[6%] w-80 h-80 rounded-full bg-sky-200/35 blur-[110px]" />
+      <div className="pointer-events-none absolute bottom-10 right-[6%] w-80 h-80 rounded-full bg-cyan-200/30 blur-[110px]" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Row + Stage Switcher */}
+        {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8"
+          className="text-center max-w-2xl mx-auto mb-12"
         >
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-sky-200/80 text-[#0369a1] text-xs font-semibold shadow-sm mb-3">
-              <ClipboardCheck className="w-4 h-4 text-[#0284c7]" />
-              Interactive Audit Deck
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-slate-900">
-              Switch stages, inspect{" "}
-              <span className="bg-gradient-to-r from-[#0284c7] to-cyan-600 bg-clip-text text-transparent">
-                live assurance
-              </span>
-            </h2>
-            <p className="mt-2 text-slate-600 max-w-2xl text-sm sm:text-[15px] leading-relaxed">
-              Hover over any card to expand its full audit details, evidence
-              controls, and live assurance workflow.
-            </p>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sky-200/80 text-sky-700 text-xs font-semibold shadow-sm mb-3">
+            <ShieldCheck className="w-4 h-4 text-sky-600" />
+            The platform
           </div>
-
-          {/* Stage Filter Buttons */}
-          <div className="flex flex-wrap gap-1.5 bg-white/90 backdrop-blur-md p-1.5 rounded-full border border-sky-100 shadow-sm w-fit">
-            {STAGE_TABS.map((tab) => {
-              const isSelected = tab.id === activeStage;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => handleStageChange(tab.id)}
-                  className={`relative px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                    isSelected
-                      ? "text-white"
-                      : "text-slate-600 hover:text-[#0369a1]"
-                  }`}
-                >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="auditDeckActiveTab"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                      className="absolute inset-0 rounded-full bg-[#0284c7] shadow-sm -z-10"
-                    />
-                  )}
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-slate-900">
+            Everything a GRC team needs,{" "}
+            <span className="bg-gradient-to-r from-sky-600 to-cyan-600 bg-clip-text text-transparent">
+              in one place
+            </span>
+          </h2>
+          <p className="mt-2.5 text-slate-600 text-sm sm:text-[15.5px] leading-relaxed">
+            Connected modules that share one control library, one evidence vault
+            and one audit trail. Here&apos;s the overview — the Platform page
+            covers each in depth.
+          </p>
         </motion.div>
 
-        {/* Arranged Expanding Image Cards */}
-        <motion.div
-          layout
-          className="flex flex-col lg:flex-row gap-3.5 min-h-[380px] lg:h-[400px]"
-        >
-          <AnimatePresence mode="popLayout">
-            {visibleCards.map((card, idx) => {
+        {/* 3D Perspective Carousel Stage */}
+        <div className="relative flex items-center justify-center">
+          {/* PREV BUTTON */}
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous platform module card"
+            className="absolute left-0 sm:left-2 lg:-left-2 z-40 w-11 h-11 rounded-full bg-white/95 hover:bg-sky-600 text-slate-700 hover:text-white border border-slate-200 hover:border-sky-600 shadow-lg flex items-center justify-center transition-all cursor-pointer"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          {/* Persistent 3D Track */}
+          <div
+            className="relative w-full max-w-[1140px] h-[390px] sm:h-[420px] flex items-center justify-center overflow-visible"
+            style={{ perspective: "1300px" }}
+          >
+            {SECURITY_CARDS.map((card, idx) => {
               const Icon = card.icon;
-              const isActive = hoveredId === card.id;
+              const offset = getOffset(idx);
+              const isCenter = offset === 0;
+              const isLeft = offset === -1;
+              const isRight = offset === 1;
+              const isVisible = isCenter || isLeft || isRight;
 
               return (
                 <motion.div
-                  layout
                   key={card.id}
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.94 }}
+                  onClick={() => {
+                    if (isLeft) handlePrev();
+                    if (isRight) handleNext();
+                  }}
+                  initial={false}
+                  animate={{
+                    x: isCenter
+                      ? "0%"
+                      : isLeft
+                        ? "-84%"
+                        : isRight
+                          ? "84%"
+                          : offset < -1
+                            ? "-145%"
+                            : "145%",
+                    scale: isCenter ? 1 : isVisible ? 0.86 : 0.72,
+                    rotateY: isCenter
+                      ? 0
+                      : isLeft
+                        ? 22
+                        : isRight
+                          ? -22
+                          : offset < 0
+                            ? 32
+                            : -32,
+                    opacity: isCenter ? 1 : isVisible ? 0.85 : 0,
+                    zIndex: isCenter ? 30 : isVisible ? 20 : 10,
+                  }}
                   transition={{
-                    duration: 0.45,
+                    duration: 0.65,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  onMouseEnter={() => setHoveredId(card.id)}
-                  onClick={() => setHoveredId(card.id)}
-                  className={`group relative rounded-[26px] overflow-hidden border cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isActive
-                      ? "lg:flex-[3.4] min-h-[300px] lg:min-h-0 border-sky-300 shadow-[0_24px_60px_-24px_rgba(2,132,199,0.32)]"
-                      : "lg:flex-[1] min-h-[84px] lg:min-h-0 border-sky-100/90 shadow-[0_14px_34px_-22px_rgba(15,23,42,0.18)] hover:border-sky-200"
+                  style={{
+                    transformStyle: "preserve-3d",
+                    pointerEvents: isVisible ? "auto" : "none",
+                  }}
+                  className={`absolute w-[82%] sm:w-[430px] lg:w-[460px] h-[360px] sm:h-[400px] rounded-[26px] overflow-hidden border transition-shadow ${
+                    isCenter
+                      ? "border-sky-300 shadow-[0_30px_70px_-24px_rgba(2,132,199,0.38)]"
+                      : "border-slate-200/80 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.28)] cursor-pointer hover:opacity-100"
                   }`}
                 >
-                  {/* Full Background Image (Clear when active, subtle blur when collapsed) */}
+                  {/* Crisp Background Image */}
                   <img
                     src={card.image}
                     alt={card.title}
-                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${
-                      isActive
-                        ? "scale-100 blur-0 opacity-100"
-                        : "scale-105 blur-[2px] opacity-85"
-                    }`}
+                    className="absolute inset-0 w-full h-full object-cover select-none"
                   />
 
-                  {/* Bottom-Focused Light Overlay (keeps top image clear & bottom text crisp) */}
+                  {/* Rich Bottom Scrim Overlay */}
                   <div
-                    className={`absolute inset-0 transition-all duration-500 ${
-                      isActive
-                        ? "bg-gradient-to-t from-white/95 via-white/60 to-transparent"
-                        : "bg-gradient-to-t from-white/90 via-white/40 to-white/10 backdrop-blur-[1px]"
+                    className={`absolute inset-0 transition-opacity duration-500 ${
+                      isCenter
+                        ? "bg-gradient-to-t from-slate-950/92 via-slate-900/52 to-slate-900/10"
+                        : "bg-gradient-to-t from-slate-950/88 via-slate-900/45 to-slate-900/20"
                     }`}
                   />
 
                   {/* Card Content */}
-                  <div className="relative z-10 h-full p-5 flex flex-col justify-between">
-                    {/* Top Row: Icon + Index/Badge */}
+                  <div className="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between text-white">
+                    {/* Top Row */}
                     <div className="flex items-center justify-between gap-2">
                       <div
-                        className={`w-10 h-10 rounded-2xl flex items-center justify-center border shadow-sm shrink-0 transition-colors ${
-                          isActive
-                            ? "bg-sky-600 text-white border-sky-500"
-                            : "bg-white/90 text-sky-600 border-sky-100"
+                        className={`w-10 h-10 rounded-2xl flex items-center justify-center backdrop-blur-md border transition-colors duration-300 ${
+                          isCenter
+                            ? "bg-sky-500/90 border-sky-300/60 text-white"
+                            : "bg-white/20 border-white/30 text-white"
                         }`}
                       >
-                        <Icon className="w-4.5 h-4.5" />
+                        <Icon className="w-5 h-5" />
                       </div>
-
-                      {isActive && (
-                        <motion.span
-                          initial={{ opacity: 0, x: 8 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ duration: 0.3 }}
-                          className="px-3 py-1 rounded-full bg-white/95 border border-sky-200/80 text-[#0369a1] text-[11px] font-semibold shadow-sm whitespace-nowrap"
-                        >
-                          {card.meta}
-                        </motion.span>
-                      )}
+                      <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[11px] font-semibold tracking-wide text-sky-100">
+                        {card.badge}
+                      </span>
                     </div>
 
-                    {/* Collapsed View Label */}
-                    {!isActive && (
-                      <div className="mt-2 lg:mt-auto flex items-center justify-between lg:flex-col lg:items-start gap-1">
-                        <span className="text-[11px] font-bold text-sky-700">
-                          0{idx + 1}
-                        </span>
-                        <span className="text-sm font-bold text-slate-900 truncate drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]">
-                          {card.shortLabel}
-                        </span>
-                      </div>
-                    )}
+                    {/* Bottom Text Content */}
+                    <div className="space-y-2">
+                      <h3
+                        className={`font-semibold tracking-tight text-white transition-all duration-300 ${
+                          isCenter
+                            ? "text-xl sm:text-2xl"
+                            : "text-lg truncate"
+                        }`}
+                      >
+                        {card.title}
+                      </h3>
 
-                    {/* Expanded View Detailed Content */}
-                    <AnimatePresence>
-                      {isActive && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 14 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 8 }}
-                          transition={{ duration: 0.35, delay: 0.08 }}
-                          className="mt-auto space-y-3"
-                        >
-                          <div>
-                            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-                              {card.title}
-                            </h3>
-                            <p className="mt-1.5 text-sm font-medium text-slate-700 leading-relaxed max-w-lg">
-                              {card.detail}
-                            </p>
-                          </div>
+                      <p
+                        className={`text-slate-200 leading-relaxed transition-all duration-300 ${
+                          isCenter ? "text-sm" : "text-xs line-clamp-2"
+                        }`}
+                      >
+                        {card.detail}
+                      </p>
 
-                          <div className="flex flex-wrap items-center gap-2 pt-1">
-                            {card.highlights.map((item) => (
-                              <span
-                                key={item}
-                                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-sky-100 text-slate-800 text-[11.5px] font-medium shadow-sm"
-                              >
-                                <CheckCircle2 className="w-3.5 h-3.5 text-sky-600" />
-                                {item}
-                              </span>
-                            ))}
-
-                            <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-sky-700">
-                              Explore <ArrowUpRight className="w-3.5 h-3.5" />
-                            </span>
-                          </div>
-                        </motion.div>
+                      {isCenter && (
+                        <div className="pt-2 flex items-center justify-between text-xs font-medium text-sky-200">
+                          <span className="inline-flex items-center gap-1.5">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                            {card.tag}
+                          </span>
+                          <span className="text-slate-300">
+                            0{idx + 1} / 0{total}
+                          </span>
+                        </div>
                       )}
-                    </AnimatePresence>
+                    </div>
                   </div>
                 </motion.div>
               );
             })}
-          </AnimatePresence>
-        </motion.div>
+          </div>
+
+          {/* NEXT BUTTON */}
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next platform module card"
+            className="absolute right-0 sm:right-2 lg:-right-2 z-40 w-11 h-11 rounded-full bg-white/95 hover:bg-sky-600 text-slate-700 hover:text-white border border-slate-200 hover:border-sky-600 shadow-lg flex items-center justify-center transition-all cursor-pointer"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Bottom 6 Dot Indicators */}
+        <div className="mt-8 flex items-center justify-center gap-2">
+          {SECURITY_CARDS.map((card, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={card.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`Go to ${card.title}`}
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? "w-7 bg-sky-600"
+                    : "w-2 bg-slate-300 hover:bg-sky-300"
+                }`}
+              />
+            );
+          })}
+        </div>
       </div>
     </section>
   );

@@ -109,7 +109,7 @@ export default function AiCopilotSection() {
             <span className="bg-gradient-to-r from-[#0284c7] to-emerald-600 bg-clip-text text-transparent">
               LOKO
             </span>
-            <span> — your </span>
+            <span> your </span>
             <span className="inline-block align-bottom overflow-hidden h-[1.25em]">
               <AnimatePresence mode="wait">
                 <motion.span
@@ -140,7 +140,7 @@ export default function AiCopilotSection() {
               <span className="text-slate-900 font-semibold">
                 auto-fills security questionnaires
               </span>{" "}
-              from your evidence — grounded in your own tenant&apos;s data.
+              from your evidence grounded in your own tenant&apos;s data.
             </p>
             <p>
               Crucially, it{" "}

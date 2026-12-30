@@ -24,15 +24,16 @@ export default function Header({ activePage = "home" }) {
         { name: "Industries", href: "/index.html#industries", desc: "BFSI, SaaS, Telecom, Healthcare & PSU" },
       ],
     },
-    { name: "Solutions", href: "/about.html#our-story", key: "solutions" },
+    { name: "Solutions", href: "/solutions.html", key: "solutions" },
     {
       name: "Platform",
-      href: "/index.html#platform",
+      href: "/platform.html",
       key: "platform",
       dropdown: [
-        { name: "Modules", href: "/services.html#catalogue", desc: "20+ unified GRC & audit modules" },
-        { name: "Integrations", href: "/index.html#integrations", desc: "AWS, Azure, Jira, ServiceNow & APIs" },
-        { name: "Compliance", href: "/index.html#frameworks", desc: "ISO 27001, SOC 2, GDPR, DPDP & more" },
+        { name: "Risk & Resilience", href: "/platform.html#risk-resilience", desc: "Risk register & Business Impact Analysis" },
+        { name: "TPRM, SecOps & Privacy", href: "/platform.html#pillars", desc: "Vendor risk, cloud posture, GDPR & DPDP" },
+        { name: "Integrations", href: "/platform.html#integrations", desc: "AWS, Azure, Jira, ServiceNow & APIs" },
+        { name: "Onboarding", href: "/platform.html#onboarding", desc: "Launch in three steps & stay audit-ready" },
       ],
     },
   ];
@@ -67,6 +68,28 @@ export default function Header({ activePage = "home" }) {
 
   const toggleMobileSub = (key) => {
     setMobileExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const handleSectionAnchorClick = (e, href) => {
+    const [targetPath, hash] = href.split("#");
+    if (!hash) return;
+
+    const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+    const normalizedTarget = targetPath.replace(/\/+$/, "") || "/";
+    const isSamePage =
+      currentPath === normalizedTarget ||
+      (normalizedTarget === "/index.html" && currentPath === "/");
+
+    if (isSamePage) {
+      const targetEl = document.getElementById(hash);
+      if (targetEl) {
+        e.preventDefault();
+        setOpenDropdown(null);
+        setMobileMenuOpen(false);
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.history.replaceState(null, "", `#${hash}`);
+      }
+    }
   };
 
   return (
@@ -121,8 +144,8 @@ export default function Header({ activePage = "home" }) {
                   onMouseLeave={() => hasDropdown && setOpenDropdown(null)}
                 >
                   {hasDropdown ? (
-                    <motion.button
-                      type="button"
+                    <motion.a
+                      href={item.href}
                       initial={{ opacity: 0, y: -8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.35, delay: 0.06 + idx * 0.04 }}
@@ -130,7 +153,7 @@ export default function Header({ activePage = "home" }) {
                       whileTap={{ scale: 0.93 }}
                       onClick={() => {
                         triggerClickAnim(item.key);
-                        setOpenDropdown(isOpen ? null : item.key);
+                        setOpenDropdown(null);
                       }}
                       className={`relative px-3.5 py-2 rounded-full text-sm font-bold transition-colors flex items-center gap-1 cursor-pointer ${
                         isActive || isOpen
@@ -155,11 +178,17 @@ export default function Header({ activePage = "home" }) {
                       )}
                       <span>{item.name}</span>
                       <ChevronDown
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          triggerClickAnim(item.key);
+                          setOpenDropdown(isOpen ? null : item.key);
+                        }}
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
                           isOpen ? "rotate-180 text-sky-600" : ""
                         }`}
                       />
-                    </motion.button>
+                    </motion.a>
                   ) : (
                     <motion.a
                       href={item.href}
@@ -168,7 +197,10 @@ export default function Header({ activePage = "home" }) {
                       transition={{ duration: 0.35, delay: 0.06 + idx * 0.04 }}
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.93 }}
-                      onClick={() => triggerClickAnim(item.key)}
+                      onClick={(e) => {
+                        triggerClickAnim(item.key);
+                        handleSectionAnchorClick(e, item.href);
+                      }}
                       className={`relative px-3.5 py-2 rounded-full text-sm font-bold transition-colors inline-flex items-center ${
                         isActive
                           ? "text-sky-700"
@@ -211,7 +243,10 @@ export default function Header({ activePage = "home" }) {
                               href={sub.href}
                               whileHover={{ x: 4 }}
                               whileTap={{ scale: 0.97 }}
-                              onClick={() => setOpenDropdown(null)}
+                              onClick={(e) => {
+                                handleSectionAnchorClick(e, sub.href);
+                                setOpenDropdown(null);
+                              }}
                               className="block px-3.5 py-2.5 rounded-xl hover:bg-sky-50/90 transition-colors"
                             >
                               <div className="text-sm font-bold text-slate-900">
@@ -274,18 +309,27 @@ export default function Header({ activePage = "home" }) {
                 <div key={item.key}>
                   {hasDropdown ? (
                     <>
-                      <button
-                        type="button"
-                        onClick={() => toggleMobileSub(item.key)}
-                        className="w-full flex items-center justify-between px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-800 hover:bg-sky-50/80"
-                      >
-                        <span>{item.name}</span>
-                        <ChevronDown
-                          className={`w-4 h-4 transition-transform ${
-                            isExpanded ? "rotate-180 text-sky-600" : ""
-                          }`}
-                        />
-                      </button>
+                      <div className="w-full flex items-center justify-between px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-800 hover:bg-sky-50/80">
+                        <a
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex-1 text-left"
+                        >
+                          {item.name}
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => toggleMobileSub(item.key)}
+                          className="p-1 rounded-lg hover:bg-sky-100/70"
+                          aria-label={`Toggle ${item.name} submenu`}
+                        >
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform ${
+                              isExpanded ? "rotate-180 text-sky-600" : ""
+                            }`}
+                          />
+                        </button>
+                      </div>
                       <AnimatePresence>
                         {isExpanded && (
                           <motion.div
@@ -298,7 +342,10 @@ export default function Header({ activePage = "home" }) {
                               <a
                                 key={sub.name}
                                 href={sub.href}
-                                onClick={() => setMobileMenuOpen(false)}
+                                onClick={(e) => {
+                                  handleSectionAnchorClick(e, sub.href);
+                                  setMobileMenuOpen(false);
+                                }}
                                 className="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-sky-50 hover:text-sky-700"
                               >
                                 {sub.name}
@@ -312,7 +359,10 @@ export default function Header({ activePage = "home" }) {
                     <motion.a
                       href={item.href}
                       whileTap={{ scale: 0.97 }}
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={(e) => {
+                        handleSectionAnchorClick(e, item.href);
+                        setMobileMenuOpen(false);
+                      }}
                       className={`block px-4 py-2.5 rounded-2xl text-sm font-bold transition-colors ${
                         activePage === item.key
                           ? "bg-sky-50 text-sky-700"

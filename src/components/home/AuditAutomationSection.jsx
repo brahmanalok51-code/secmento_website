@@ -6,7 +6,6 @@ import {
   useTransform,
 } from "framer-motion";
 import {
-  Cpu,
   CheckCircle2,
   ArrowRight,
   ChevronLeft,
@@ -62,17 +61,21 @@ const AUDIT_IMAGES = [
 ];
 
 const ROTATING_WORDS = [
-  "live evidence",
-  "real-time signals",
-  "verified controls",
-  "audit-ready packs",
+  "run it with us",
+  "self-serve GRC",
+  "practitioner-led audits",
+  "one shared workspace",
 ];
 
 const CHECKLIST_ITEMS = [
-  "Automated & manual control tests tied to audit cycles",
-  "Shared control mapping across ISO 27001, SOC 2, and DPDP",
-  "Evidence vault with version history and reviewer notes",
-  "Export-ready packs for fast auditor walkthroughs",
+  "The platform A single GRC workspace: Continuous controls monitoring, audits, risk, third-party risk, vulnerability & cloud security and privacy one control library, one evidence vault, one audit trail.",
+  "Map a control once, satisfy many frameworks",
+  "Live compliance health with drift alerts",
+  "LOKO AI co-pilot assists, never auto-approves",
+  "The services Practitioner-led audit assistance: Our security & compliance consultants help you scope, remediate, run internal audits and get certified across ISO 27001, SOC 2, GDPR, India's DPDP Act and more.",
+  "Gap assessment to certification support",
+  "We work inside your SecMento workspace",
+  "You keep the platform and evidence afterward",
 ];
 
 export default function AuditAutomationSection() {
@@ -156,8 +159,6 @@ export default function AuditAutomationSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[0.95fr_1.15fr] gap-12 xl:gap-16 items-center">
         {/* Left Column: Open Glass Typography */}
         <div className="space-y-4">
-         
-
           {/* Smaller, Clean Heading */}
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
@@ -166,8 +167,8 @@ export default function AuditAutomationSection() {
             transition={{ delay: 0.08, duration: 0.55 }}
             className="text-[24px] sm:text-[28px] xl:text-[32px] font-semibold tracking-tight text-slate-900 leading-[1.25]"
           >
-            Replace manual audit trackers with{" "}
-            <span className="inline-block relative align-bottom min-w-[180px] sm:min-w-[215px] overflow-hidden h-[1.28em]">
+            Run it yourself, or{" "}
+            <span className="inline-block relative align-bottom min-w-[180px] sm:min-w-[235px] overflow-hidden h-[1.28em]">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={ROTATING_WORDS[wordIndex]}
@@ -190,16 +191,14 @@ export default function AuditAutomationSection() {
             transition={{ delay: 0.14, duration: 0.55 }}
             className="space-y-2.5 text-slate-600 leading-[1.7] text-[15px] max-w-lg"
           >
-            <p>
-              Connect security, cloud, and compliance owners inside one
-              workspace. SecMento links automated control signals, scheduled
-              sampling, and reviewer sign-offs so audit preparation stays
-              predictable.
+            <p className="text-xs font-semibold uppercase tracking-wider text-sky-700">
+              Two ways we help
             </p>
             <p>
-              Eliminate last-minute screenshot chases and fragmented folders.
-              Every control stays mapped, timestamped, and ready for internal or
-              external reviewers.
+              Most GRC vendors sell you software and leave you to find a
+              separate consultant and auditor. SecMento does both so you can
+              self-serve, or bring in our practitioners for as much of the
+              journey as you need.
             </p>
           </motion.div>
 

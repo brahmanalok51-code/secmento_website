@@ -329,89 +329,66 @@ export default function Footer() {
           </motion.div>
         </motion.div>
 
-        {/* Bottom Legal & Back-to-Top Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, delay: 0.2 }}
-          style={figtreeStyle}
-          className="mt-12 pt-6 border-t border-sky-100 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500"
-        >
-          <p>© {new Date().getFullYear()} SecMento. All rights reserved.</p>
+       {/* Bottom Legal & Back-to-Top Bar */}
+<motion.div
+  initial={{ opacity: 0, y: 10 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.45, delay: 0.2 }}
+  style={figtreeStyle}
+  className="mt-12 pt-6 border-t border-sky-100 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500"
+>
+  <p>© {new Date().getFullYear()} SecMento. All rights reserved.</p>
 
-          <div className="flex flex-wrap items-center justify-center gap-5">
-            <a href="/contact.html" className="hover:text-sky-600 transition-colors">
-              Privacy Policy
-            </a>
-            <a href="/contact.html" className="hover:text-sky-600 transition-colors">
-              Terms of Service
-            </a>
-            <a href="/contact.html" className="hover:text-sky-600 transition-colors">
-              Security
-            </a>
-            <motion.button
-              onClick={scrollToTop}
-              whileHover={{ y: -3, scale: 1.08 }}
-              whileTap={{ scale: 0.92 }}
-              aria-label="Scroll back to top"
-              className="p-2 rounded-full bg-white border border-sky-200 text-sky-600 hover:bg-sky-600 hover:text-white hover:border-sky-600 shadow-sm transition-colors cursor-pointer"
-            >
-              <ArrowUp className="w-4 h-4" />
-            </motion.button>
-          </div>
-        </motion.div>
+  <div className="flex flex-wrap items-center justify-center gap-5">
+    <a href="/contact.html" className="hover:text-sky-600 transition-colors">
+      Privacy Policy
+    </a>
+    <a href="/contact.html" className="hover:text-sky-600 transition-colors">
+      Terms of Service
+    </a>
+    <a href="/contact.html" className="hover:text-sky-600 transition-colors">
+      Security
+    </a>
+    <motion.button
+      onClick={scrollToTop}
+      whileHover={{ y: -3, scale: 1.08 }}
+      whileTap={{ scale: 0.92 }}
+      aria-label="Scroll back to top"
+      className="p-2 rounded-full bg-white border border-sky-200 text-sky-600 hover:bg-sky-600 hover:text-white hover:border-sky-600 shadow-sm transition-colors cursor-pointer"
+    >
+      <ArrowUp className="w-4 h-4" />
+    </motion.button>
+  </div>
+</motion.div>
 
-        {/* 3D Script Wordmark: Bottom-Touched with Soft Bottom Blur Fade */}
-        <motion.div
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-10 pt-4 -mb-4 sm:-mb-6 lg:-mb-8 select-none text-center overflow-hidden"
-        >
-          {/* Soft Ambient Glow behind Wordmark */}
-          <motion.div
-            animate={{ opacity: [0.3, 0.55, 0.3], scale: [0.97, 1.03, 0.97] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="pointer-events-none absolute left-1/2 bottom-0 -translate-x-1/2 w-[72%] h-28 rounded-full bg-gradient-to-r from-sky-200/60 via-cyan-200/50 to-sky-300/50 blur-3xl"
-          />
+{/* Broad 3D Script Wordmark: Full Visible, Soft Bottom Glow */}
+<motion.div
+  initial={{ opacity: 0, y: 28 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, amount: 0.15 }}
+  transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+  className="relative mt-8 pt-6 pb-8 w-full select-none text-center overflow-visible"
+>
+  {/* Broad Animated Ambient Glow behind Wordmark */}
+  <motion.div
+    animate={{ opacity: [0.35, 0.65, 0.35], scale: [0.96, 1.04, 0.96] }}
+    transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+    className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[88%] max-w-5xl h-28 sm:h-36 rounded-full bg-gradient-to-r from-sky-200/60 via-cyan-200/55 to-sky-300/60 blur-3xl"
+  />
 
-          {/* Main 3D Extruded Script Text */}
-          <motion.span
-            whileHover={{ y: -4, scale: 1.02 }}
-            transition={{ type: "spring", stiffness: 220, damping: 18 }}
-            style={{
-              fontFamily: "'Kaushan Script', cursive",
-              color: "#f8fafc",
-              WebkitTextStroke: "2px #0284c7",
-              textShadow: `
-                1px 1px 0px #0369a1,
-                2px 2px 0px #0369a1,
-                3px 3px 0px #075985,
-                4px 4px 0px #0c4a6e,
-                5px 5px 0px #082f49,
-                6px 6px 0px #082f49,
-                0px 14px 28px rgba(2, 132, 199, 0.28)
-              `,
-              lineHeight: 0.92,
-            }}
-            className="relative inline-block text-[72px] sm:text-[118px] lg:text-[168px] font-bold tracking-normal cursor-default"
-          >
-            SecMento
-          </motion.span>
+ 
 
-          {/* Bottom Soft Blur / Fade Overlay */}
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-12 sm:h-16 lg:h-20"
-            style={{
-              background:
-                "linear-gradient(to top, rgba(240, 249, 255, 0.96) 0%, rgba(240, 249, 255, 0.55) 45%, rgba(240, 249, 255, 0) 100%)",
-              backdropFilter: "blur(1.5px)",
-              WebkitBackdropFilter: "blur(1.5px)",
-            }}
-          />
-        </motion.div>
+  {/* Subtle Bottom Soft Reflection Fade (never hides the letters) */}
+  <div
+    className="pointer-events-none mx-auto mt-1 h-[3px] w-[70%] max-w-3xl rounded-full"
+    style={{
+      background:
+        "linear-gradient(90deg, rgba(2,132,199,0) 0%, rgba(2,132,199,0.35) 50%, rgba(2,132,199,0) 100%)",
+    }}
+  />
+</motion.div>
+
       </div>
     </footer>
   );

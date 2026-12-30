@@ -478,92 +478,130 @@ export default function About() {
         <IndustriesSection />
 
         {/* ================= SECTION 5: VISION & FUTURE (about-2.svg LEFT + TEXT RIGHT) ================= */}
-        <section className="py-16 lg:py-20 bg-gradient-to-b from-sky-50/70 to-white/80 backdrop-blur-[1px] border-t border-sky-100/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.55 }}
-              className="relative flex justify-center order-2 lg:order-1"
-            >
-              <motion.img
-                src={about2Img}
-                alt="SecMento future vision and scalable technology"
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                whileHover={{ scale: 1.02 }}
-                className="w-full max-w-lg rounded-3xl p-4 bg-white/92 backdrop-blur-md border border-sky-100 shadow-lg object-contain cursor-pointer"
-              />
-            </motion.div>
+       <section
+  className="py-16 lg:py-20 bg-gradient-to-b from-sky-50/70 to-white/80 backdrop-blur-[1px] border-t border-sky-100/80"
+  style={{ fontFamily: "'Figtree', sans-serif" }}
+>
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+   <motion.div
+  initial={{ opacity: 0, x: -24 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: true, amount: 0.3 }}
+  transition={{ duration: 0.55 }}
+  className="relative flex justify-center items-center order-2 lg:order-1 w-full"
+>
+  <motion.img
+    src={about2Img}
+    alt="SecMento mission — evolving from Ektara to unified GRC"
+    animate={{ y: [0, 10, 0] }}
+    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+    whileHover={{ scale: 1.02 }}
+    className="w-full max-w-xl lg:max-w-2xl rounded-3xl p-4 sm:p-5 bg-white/92 backdrop-blur-md border border-sky-100 shadow-lg object-contain cursor-pointer"
+  />
+</motion.div>
 
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.25 }}
-              variants={fadeInUp}
-              className="order-1 lg:order-2"
-            >
-              
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-slate-900 leading-tight">
-                Shaping the next era of{" "}
-                <span className="text-sky-600">reliable automation</span>
-              </h2>
-              <p className="mt-4 text-slate-600 leading-relaxed text-sm sm:text-base">
-                As businesses move faster than ever, software should empower your
-                people—not slow them down. At SecMento, we&apos;re continuously
-                investing in smarter workflows, faster cloud engines, and cleaner
-                user experiences.
-              </p>
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.25 }}
+      variants={fadeInUp}
+      className="order-1 lg:order-2"
+    >
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-semibold mb-3">
+        Our mission
+      </div>
 
-              <div className="mt-6 grid sm:grid-cols-2 gap-4">
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  className="p-4 rounded-2xl bg-white/92 backdrop-blur-md border border-sky-100 shadow-sm"
-                >
-                  <Layers className="w-5 h-5 text-sky-600 mb-1.5" />
-                  <h3 className="font-bold text-slate-900 text-sm">
-                    Seamless Integrations
-                  </h3>
-                  <p className="text-xs text-slate-600 mt-1">
-                    Works effortlessly alongside your existing tools and APIs.
-                  </p>
-                </motion.div>
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  className="p-4 rounded-2xl bg-white/92 backdrop-blur-md border border-sky-100 shadow-sm"
-                >
-                  <ShieldCheck className="w-5 h-5 text-sky-600 mb-1.5" />
-                  <h3 className="font-bold text-slate-900 text-sm">
-                    Always Dependable
-                  </h3>
-                  <p className="text-xs text-slate-600 mt-1">
-                    High availability and proactive monitoring around the clock.
-                  </p>
-                </motion.div>
-              </div>
+      <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-slate-900 leading-tight">
+        Remove the friction from{" "}
+        <span className="text-sky-600">staying compliant</span>
+      </h2>
 
-              <div className="mt-7 flex flex-wrap gap-3.5">
-                <motion.a
-                  whileHover={{ scale: 1.03, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  href="/contact.html"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sky-600 text-white text-sm font-semibold hover:bg-sky-700 transition-all shadow-md"
-                >
-                  Work With Us <ArrowRight className="w-4 h-4" />
-                </motion.a>
-                <motion.a
-                  whileHover={{ scale: 1.03, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  href="/services.html"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-slate-700 text-sm font-semibold border border-slate-200 hover:border-sky-300 hover:bg-sky-50 transition-all"
-                >
-                  Explore Services
-                </motion.a>
-              </div>
-            </motion.div>
-          </div>
-        </section>
+      <p className="mt-4 text-slate-600 leading-relaxed text-sm sm:text-base">
+        Most teams run GRC across brittle spreadsheets, slow portals and
+        disconnected tools — and hire a separate consultant every audit season.
+        We built SecMento — evolving from our earlier product, Ektara — to
+        bring the whole lifecycle into a single, evidence-backed workspace, and
+        to offer the hands-on audit assistance that usually comes from a
+        different vendor entirely.
+      </p>
+
+      <ul className="mt-4 space-y-1.5 text-slate-700 text-xs sm:text-sm font-medium">
+        <li>• Continuous control monitoring, not point-in-time</li>
+        <li>• Versioned evidence with a full audit trail</li>
+        <li>• AI that assists — a human always approves</li>
+        <li>• Consultants who work inside the same platform you keep</li>
+      </ul>
+
+      <div className="mt-6">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+          What we optimise for
+        </h3>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <motion.div
+            whileHover={{ y: -3 }}
+            className="p-4 rounded-2xl bg-white/92 backdrop-blur-md border border-sky-100 shadow-sm"
+          >
+            <ShieldCheck className="w-5 h-5 text-sky-600 mb-1.5" />
+            <h4 className="font-bold text-slate-900 text-sm">Reliability</h4>
+            <p className="text-xs text-slate-600 mt-1">
+              Stability and strict data security so sign-offs hold up.
+            </p>
+          </motion.div>
+          <motion.div
+            whileHover={{ y: -3 }}
+            className="p-4 rounded-2xl bg-white/92 backdrop-blur-md border border-sky-100 shadow-sm"
+          >
+            <Layers className="w-5 h-5 text-sky-600 mb-1.5" />
+            <h4 className="font-bold text-slate-900 text-sm">Simplicity</h4>
+            <p className="text-xs text-slate-600 mt-1">
+              Enterprise power without a cluttered interface.
+            </p>
+          </motion.div>
+          <motion.div
+            whileHover={{ y: -3 }}
+            className="p-4 rounded-2xl bg-white/92 backdrop-blur-md border border-sky-100 shadow-sm"
+          >
+            <ShieldCheck className="w-5 h-5 text-sky-600 mb-1.5" />
+            <h4 className="font-bold text-slate-900 text-sm">Honesty</h4>
+            <p className="text-xs text-slate-600 mt-1">
+              No control is &ldquo;compliant&rdquo; until a human approves it.
+            </p>
+          </motion.div>
+          <motion.div
+            whileHover={{ y: -3 }}
+            className="p-4 rounded-2xl bg-white/92 backdrop-blur-md border border-sky-100 shadow-sm"
+          >
+            <Layers className="w-5 h-5 text-sky-600 mb-1.5" />
+            <h4 className="font-bold text-slate-900 text-sm">Scale</h4>
+            <p className="text-xs text-slate-600 mt-1">
+              From a single entity to enterprise-wide reviews.
+            </p>
+          </motion.div>
+        </div>
+      </div>
+
+      <div className="mt-7 flex flex-wrap gap-3.5">
+        <motion.a
+          whileHover={{ scale: 1.03, y: -2 }}
+          whileTap={{ scale: 0.95 }}
+          href="/contact.html"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sky-600 text-white text-sm font-semibold hover:bg-sky-700 transition-all shadow-md"
+        >
+          Work With Us <ArrowRight className="w-4 h-4" />
+        </motion.a>
+        <motion.a
+          whileHover={{ scale: 1.03, y: -2 }}
+          whileTap={{ scale: 0.95 }}
+          href="/services.html"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-slate-700 text-sm font-semibold border border-slate-200 hover:border-sky-300 hover:bg-sky-50 transition-all"
+        >
+          Explore Services
+        </motion.a>
+      </div>
+    </motion.div>
+  </div>
+</section>
+
       </main>
 
       <div className="relative z-10">

@@ -162,78 +162,96 @@ export default function Home() {
         <MetricsBandSection />
 
         {/* ================= SECTION 3: ASSURANCE & TELEMETRY (home_2.svg) ================= */}
-        <section
-          data-scroll-depth
-          className="py-10 lg:py-12 bg-white/85 backdrop-blur-[1px]"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            {/* Left Image: home_2.svg */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6 }}
-              style={{ perspective: "1200px" }}
-              className="relative flex justify-center order-2 lg:order-1"
-            >
-              <motion.img
-                src={home2Img}
-                alt="Audit telemetry and enterprise governance"
-                animate={{ y: [0, 12, 0] }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                whileHover={{ rotateY: 4, rotateX: 3 }}
-                className="w-full max-w-lg rounded-3xl shadow-xl border border-sky-100 object-cover bg-white/95 p-4"
-              />
-            </motion.div>
+       <section
+  data-scroll-depth
+  className="py-10 lg:py-12 bg-white/85 backdrop-blur-[1px]"
+  style={{ fontFamily: "'Figtree', sans-serif" }}
+>
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+    {/* Left Image: home_2.svg */}
+    <motion.div
+      initial={{ opacity: 0, x: -30 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.6 }}
+      style={{ perspective: "1200px" }}
+      className="relative flex justify-center order-2 lg:order-1"
+    >
+      <motion.img
+        src={home2Img}
+        alt="Assurance and architecture — defensible by design"
+        animate={{ y: [0, 10, 0] }}
+        transition={{
+          duration: 5,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        whileHover={{ rotateY: 4, rotateX: 3 }}
+        className="w-full max-w-md rounded-3xl shadow-xl border border-sky-100 object-cover bg-white/95 p-3.5"
+      />
+    </motion.div>
 
-            {/* Right Text */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.25 }}
-              variants={fadeInUp}
-              className="order-1 lg:order-2 rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 p-6 sm:p-8 shadow-sm"
-            >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-100 text-sky-700 text-xs font-semibold mb-3">
-                <ShieldCheck className="w-4 h-4" /> Assurance &amp; Telemetry
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
-                Built for fieldwork, backed by{" "}
-                <span className="text-sky-600">defensible logs</span>
-              </h2>
-              <p className="mt-4 text-slate-600 leading-relaxed text-base sm:text-lg">
-                Protect every audit trail with tenant isolation, role-based
-                approvals, and immutable activity histories. SecMento surfaces
-                drift early so remediation happens before findings escalate.
-              </p>
-              <p className="mt-2.5 text-slate-600 leading-relaxed text-sm sm:text-base">
-                From single-entity readiness checks to multi-tenant enterprise
-                reviews, every sign-off stays traceable.
-              </p>
+    {/* Right Text */}
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.25 }}
+      variants={fadeInUp}
+      className="order-1 lg:order-2 rounded-3xl bg-white/95 backdrop-blur-md border border-sky-100 p-5 sm:p-6 shadow-sm"
+    >
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-[11px] font-semibold mb-2.5">
+        <ShieldCheck className="w-3.5 h-3.5" /> Assurance &amp; architecture
+      </div>
+      <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight">
+        Defensible by <span className="text-sky-600">design</span>
+      </h2>
+      <p className="mt-3 text-slate-600 leading-relaxed text-sm sm:text-[15px]">
+        From a single-entity readiness check to enterprise-wide reviews, every
+        sign-off stays traceable. SecMento surfaces drift early so remediation
+        happens before findings escalate.
+      </p>
 
-              <div className="mt-5 grid sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-sky-50/85 border border-sky-100 hover:border-sky-200 transition-colors">
-                  <BarChart3 className="w-6 h-6 text-sky-600 mb-2" />
-                  <h3 className="font-bold text-slate-900 text-sm">Live Drift Signals</h3>
-                  <p className="text-xs text-slate-600 mt-1">
-                    Instant visibility into control exceptions and overdue evidence.
-                  </p>
-                </div>
-                <div className="p-4 rounded-2xl bg-sky-50/85 border border-sky-100 hover:border-sky-200 transition-colors">
-                  <Zap className="w-6 h-6 text-sky-600 mb-2" />
-                  <h3 className="font-bold text-slate-900 text-sm">Faster Sign-Offs</h3>
-                  <p className="text-xs text-slate-600 mt-1">
-                    Structured review queues that cut pre-audit prep cycles.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
+      <div className="mt-4 grid sm:grid-cols-2 gap-3">
+        <div className="p-3.5 rounded-2xl bg-sky-50/85 border border-sky-100 hover:border-sky-200 transition-colors">
+          <BarChart3 className="w-5 h-5 text-sky-600 mb-1.5" />
+          <h3 className="font-bold text-slate-900 text-xs sm:text-sm">
+            Single sign-on (SSO)
+          </h3>
+          <p className="text-[11.5px] text-slate-600 mt-0.5 leading-snug">
+            Sign in through your existing identity provider.
+          </p>
+        </div>
+        <div className="p-3.5 rounded-2xl bg-sky-50/85 border border-sky-100 hover:border-sky-200 transition-colors">
+          <Zap className="w-5 h-5 text-sky-600 mb-1.5" />
+          <h3 className="font-bold text-slate-900 text-xs sm:text-sm">
+            Role-based approvals
+          </h3>
+          <p className="text-[11.5px] text-slate-600 mt-0.5 leading-snug">
+            Maker–checker review chains before anything is finalised.
+          </p>
+        </div>
+        <div className="p-3.5 rounded-2xl bg-sky-50/85 border border-sky-100 hover:border-sky-200 transition-colors">
+          <ShieldCheck className="w-5 h-5 text-sky-600 mb-1.5" />
+          <h3 className="font-bold text-slate-900 text-xs sm:text-sm">
+            Immutable audit trail
+          </h3>
+          <p className="text-[11.5px] text-slate-600 mt-0.5 leading-snug">
+            Every change timestamped and traceable for reviewers.
+          </p>
+        </div>
+        <div className="p-3.5 rounded-2xl bg-sky-50/85 border border-sky-100 hover:border-sky-200 transition-colors">
+          <BarChart3 className="w-5 h-5 text-sky-600 mb-1.5" />
+          <h3 className="font-bold text-slate-900 text-xs sm:text-sm">
+            Read-only connectors
+          </h3>
+          <p className="text-[11.5px] text-slate-600 mt-0.5 leading-snug">
+            Cloud &amp; identity signals pulled read-only, encrypted in transit.
+          </p>
+        </div>
+      </div>
+    </motion.div>
+  </div>
+</section>
 
         <CtaBannerSection />
       </main>
