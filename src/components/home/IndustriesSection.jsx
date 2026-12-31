@@ -105,8 +105,8 @@ export default function IndustriesSection() {
             Real compliance pressure, solved{" "}
             <span className="text-sky-600">sector by sector</span>
           </h2>
-          <p className="text-[16.5px] text-slate-500 max-w-[620px] mx-auto">
-            The same platform, tuned to the frameworks and risks each industry actually faces.
+          <p className="text-[16.5px] text-slate-900 max-w-[620px] mx-auto font-semibold">
+            The same platform, tuned to the frameworks and risks.
           </p>
         </div>
 

@@ -95,89 +95,90 @@ export default function AiCopilotSection() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Left Column: Compact Editorial Stack */}
-        <div className="lg:col-span-6 space-y-4 min-w-0">
-         
+<div className="lg:col-span-6 space-y-4 min-w-0">
+  <motion.h2
+    initial={{ opacity: 0, y: 14 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.25 }}
+    transition={{ duration: 0.48 }}
+    className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-slate-900 leading-[1.22]"
+  >
+    <span className="block">
+      <span>Meet </span>
+      <span className="bg-gradient-to-r from-[#0284c7] to-emerald-600 bg-clip-text text-transparent">
+        LOKO
+      </span>
+      <span> your</span>
+    </span>
+    <span className="block relative overflow-hidden h-[1.25em] mt-0.5">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={ROTATING_PHRASES[phraseIndex]}
+          initial={{ y: 18, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -18, opacity: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="inline-block text-[#0369a1] font-bold whitespace-nowrap"
+        >
+          {ROTATING_PHRASES[phraseIndex]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  </motion.h2>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.48 }}
-            className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-slate-900 leading-[1.22]"
-          >
-            <span>Meet </span>
-            <span className="bg-gradient-to-r from-[#0284c7] to-emerald-600 bg-clip-text text-transparent">
-              LOKO
-            </span>
-            <span> your </span>
-            <span className="inline-block align-bottom overflow-hidden h-[1.25em]">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={ROTATING_PHRASES[phraseIndex]}
-                  initial={{ y: 18, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -18, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="inline-block text-[#0369a1] font-bold whitespace-nowrap"
-                >
-                  {ROTATING_PHRASES[phraseIndex]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-          </motion.h2>
+  {/* Original Content Preserved with Clean Line Rhythm */}
+  <motion.div
+    initial={{ opacity: 0, y: 12 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.25 }}
+    transition={{ delay: 0.08, duration: 0.45 }}
+    className="space-y-2.5 text-slate-600 text-sm sm:text-[15px] leading-relaxed border-l-2 border-sky-200 pl-4"
+  >
+    <p>
+      LOKO drafts policies, maps controls to frameworks, suggests risk
+      treatments and{" "}
+      <span className="text-slate-900 font-semibold">
+        auto-fills security questionnaires
+      </span>{" "}
+      from your evidence grounded in your own tenant&apos;s data.
+    </p>
+    <p>
+      Crucially, it{" "}
+      <span className="text-slate-900 font-semibold">
+        suggests, it never auto-declares compliant
+      </span>
+      . A human always reviews and approves, and missing evidence is
+      never counted as a pass.
+    </p>
+  </motion.div>
 
-          {/* Original Content Preserved with Clean Line Rhythm */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ delay: 0.08, duration: 0.45 }}
-            className="space-y-2.5 text-slate-600 text-sm sm:text-[15px] leading-relaxed border-l-2 border-sky-200 pl-4"
-          >
-            <p>
-              LOKO drafts policies, maps controls to frameworks, suggests risk
-              treatments and{" "}
-              <span className="text-slate-900 font-semibold">
-                auto-fills security questionnaires
-              </span>{" "}
-              from your evidence grounded in your own tenant&apos;s data.
-            </p>
-            <p>
-              Crucially, it{" "}
-              <span className="text-slate-900 font-semibold">
-                suggests, it never auto-declares compliant
-              </span>
-              . A human always reviews and approves, and missing evidence is
-              never counted as a pass.
-            </p>
-          </motion.div>
+  {/* Capability Pills */}
+  <div className="flex flex-wrap gap-2 pt-0.5">
+    {CAPABILITIES.map((item) => {
+      const Icon = item.icon;
+      return (
+        <span
+          key={item.label}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white/92 backdrop-blur-md border border-sky-100 rounded-full px-3 py-1.5 shadow-sm"
+        >
+          <Icon className="w-3.5 h-3.5 text-[#0284c7]" />
+          {item.label}
+        </span>
+      );
+    })}
+  </div>
 
-          {/* Capability Pills */}
-          <div className="flex flex-wrap gap-2 pt-0.5">
-            {CAPABILITIES.map((item) => {
-              const Icon = item.icon;
-              return (
-                <span
-                  key={item.label}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white/92 backdrop-blur-md border border-sky-100 rounded-full px-3 py-1.5 shadow-sm"
-                >
-                  <Icon className="w-3.5 h-3.5 text-[#0284c7]" />
-                  {item.label}
-                </span>
-              );
-            })}
-          </div>
+  {/* Trust Bar */}
+  <div className="inline-flex items-center gap-2.5 bg-white/92 backdrop-blur-md border border-sky-100 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-700 shadow-sm max-w-full">
+    <div className="w-7 h-7 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center shrink-0">
+      <ShieldCheck className="w-4 h-4 text-emerald-600" />
+    </div>
+    <span className="truncate">
+      Human-in-the-loop by design · tenant-isolated
+    </span>
+  </div>
+</div>
 
-          {/* Trust Bar */}
-          <div className="inline-flex items-center gap-2.5 bg-white/92 backdrop-blur-md border border-sky-100 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-700 shadow-sm max-w-full">
-            <div className="w-7 h-7 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            </div>
-            <span className="truncate">
-              Human-in-the-loop by design · tenant-isolated
-            </span>
-          </div>
-        </div>
 
         {/* Right Column: Clean Frosted Console */}
         <motion.div
@@ -373,7 +374,7 @@ export default function AiCopilotSection() {
                   Needs review
                 </span>
                 <span className="truncate">
-                  Suggestions only — a human approves before anything is marked
+                  Suggestions only a human approves before anything is marked
                   compliant.
                 </span>
               </div>

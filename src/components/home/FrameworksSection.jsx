@@ -15,13 +15,9 @@ const frameworks = [
   { b: "ISO", rest: " 27001", label: "ISO 27001" },
   { b: "ISO", rest: " 27701", label: "ISO 27701" },
   { b: "SOC", rest: " 2", label: "SOC 2" },
-  { b: "PCI", rest: " DSS", label: "PCI DSS" },
-  { b: "", rest: "HIPAA", label: "HIPAA" },
   { b: "", rest: "GDPR", label: "GDPR" },
   { b: "India DPDP", rest: "", label: "India DPDP" },
-  { b: "NIST", rest: " CSF", label: "NIST CSF" },
-  { b: "CERT-In", rest: "", label: "CERT-In" },
-  { b: "", rest: "CIS v8", label: "CIS v8" },
+   { b: "+35 More", rest: "", label: "+35 More" },
 ];
 
 const highlightedFrameworks = [
@@ -30,6 +26,7 @@ const highlightedFrameworks = [
   "SOC 2",
   "GDPR",
   "India DPDP",
+  "+35 More"
 ];
 
 const mappingByFramework = {
@@ -215,7 +212,7 @@ export default function FrameworksSection() {
   return (
     <section
       style={{ fontFamily: "'Figtree', sans-serif" }}
-      className="relative overflow-hidden bg-transparent py-16 sm:py-24"
+      className="relative overflow-hidden bg-transparent py-16 sm:py-24 -mt-5"
       id="frameworks"
     >
       {/* Ambient floating glows */}
@@ -245,21 +242,16 @@ export default function FrameworksSection() {
           transition={{ duration: 0.55, ease: EASE_SMOOTH }}
           className="text-center"
         >
-          <motion.span
-            whileHover={{ scale: 1.04 }}
-            className="inline-flex items-center gap-2 rounded-full border border-sky-200/70 bg-sky-50/95 px-4 py-1.5 text-[13px] font-bold text-sky-600 shadow-xs backdrop-blur-sm"
-          >
-            <CheckSquare className="h-4 w-4" /> Compliance coverage
-          </motion.span>
+       
 
-          <h2 className="mt-4 mb-3 text-3xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-[42px]">
+          <h2 className="mt-4 mb-3 text-2xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-[38px]">
             Map once, comply with{" "}
             <span className="bg-gradient-to-r from-sky-600 via-cyan-600 to-teal-600 bg-clip-text text-transparent">
               many
             </span>
           </h2>
 
-          <p className="mx-auto max-w-3xl text-[17px] leading-relaxed text-slate-600">
+          <p className="mx-auto max-w-3xl text-[17px] leading-relaxed text-sky-600 font-semibold">
             A shared control library satisfies overlapping frameworks out of the
             box.
           </p>
@@ -340,13 +332,13 @@ export default function FrameworksSection() {
               </motion.div>
 
               <h3 className="mt-4 text-2xl leading-snug font-extrabold tracking-tight text-slate-900 sm:text-[30px]">
-                Compliance software — and the experts to pass your audit
+                Compliance software and the experts to pass your audit
               </h3>
 
-              <p className="mt-3 text-[15.5px] leading-relaxed text-slate-600">
+              <p className="mt-3 text-[15.5px] font-semibold leading-relaxed text-slate-800">
                 SecMento brings audits, controls, risk, vendors, vulnerabilities
                 and privacy into one evidence-backed workspace. And when you want
-                hands-on help, our consultants run the audit with you — inside
+                hands-on help, our consultants run the audit with you inside
                 the same platform your team keeps afterward.
               </p>
 
@@ -375,19 +367,6 @@ export default function FrameworksSection() {
               </div>
             </div>
 
-            <div className="mt-7 flex items-center gap-2.5 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500">
-              <motion.span
-                animate={{ rotate: [0, 12, -10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="shrink-0"
-              >
-                <Sparkles className="h-4 w-4 text-sky-600" />
-              </motion.span>
-              <span>
-                Click any core framework pill or chip to preview live control
-                mapping in LOKO.
-              </span>
-            </div>
           </div>
 
           {/* Right Column: Animated LOKO Live Control Mapping Card */}
@@ -483,7 +462,7 @@ export default function FrameworksSection() {
               <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3.5 text-xs text-slate-300">
                 <UserCheck className="h-4 w-4 shrink-0 text-emerald-400" />
                 <span>
-                  Suggestions only — a human approves before anything is marked
+                  Suggestions only a human approves before anything is marked
                   compliant.
                 </span>
               </div>

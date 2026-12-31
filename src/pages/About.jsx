@@ -19,7 +19,6 @@ import Footer from "../components/Footer";
 import PageLoader from "../components/PageLoader";
 import WhySecMentoSection from "../components/home/WhySecMentoSection";
 import IndustriesSection from "../components/home/IndustriesSection";
-import SecMento3DBackground from "../components/SecMento3DBackground";
 
 import about1Img from "../assets/about-1.svg";
 import about2Img from "../assets/about-2.svg";
@@ -45,25 +44,6 @@ const heroPillars = [
   "Tenant-Isolated",
 ];
 
-const liveStatsData = [
-  {
-    label: "Active Businesses",
-    values: ["5,000+", "5,420+", "5,890+", "6,150+"],
-  },
-  {
-    label: "Uptime Reliability",
-    values: ["99.9%", "99.95%", "99.98%", "99.92%"],
-  },
-  {
-    label: "Workflows Automated",
-    values: ["1M+", "1.3M+", "1.8M+", "2.1M+"],
-  },
-  {
-    label: "Support Response",
-    values: ["< 2 hrs", "< 1 hr", "< 45 min", "< 90 min"],
-  },
-];
-
 const values = [
   {
     icon: <ShieldCheck className="w-5 h-5 text-sky-600" />,
@@ -78,7 +58,7 @@ const values = [
   {
     icon: <Users className="w-5 h-5 text-sky-600" />,
     title: "Customer-First Culture",
-    desc: "Every roadmap milestone is shaped by real teams using SecMento daily—focusing on speed, clarity, and measurable ROI.",
+    desc: "Every roadmap milestone is shaped by real teams using SecMento daily focusing on speed, clarity, and measurable ROI.",
   },
   {
     icon: <Globe2 className="w-5 h-5 text-sky-600" />,
@@ -139,10 +119,6 @@ export default function About() {
     >
       <PageLoader />
 
-      {/* Shared 3D Audit Layer — visible behind frosted surfaces */}
-      <div className="fixed inset-0 z-0 pointer-events-none opacity-85">
-        <SecMento3DBackground />
-      </div>
 
       {/* Floating Header */}
       <div className="relative z-50">
@@ -151,7 +127,7 @@ export default function About() {
 
       <main className="relative z-10 flex-grow -mt-[84px]">
         {/* ================= SECTION 1: OPEN 3D AUDIT HERO ================= */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-sky-100/75 via-sky-50/55 to-white/75 pt-35 pb-14 lg:pt-40 lg:pb-16 mt-13">
+        <section className="relative overflow-hidden bg-gradient-to-b from-sky-100/75 via-sky-50/55 to-white/75 pt-35 pb-14 lg:pt-40 lg:pb-16 mt-18">
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               onMouseMove={handleHeroMove}
@@ -182,7 +158,7 @@ export default function About() {
                 </span>
               </h1>
 
-              <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+              <p className="mt-4 text-sm sm:text-base text-slate-900 font-semibold leading-relaxed max-w-2xl mx-auto">
                 SecMento replaces scattered audit trackers with versioned evidence
                 packs, role-based controls, and reliable automation across every
                 tenant.
@@ -222,37 +198,7 @@ export default function About() {
               </div>
             </motion.div>
 
-            {/* Live Changing Animated Stats Strip */}
-            <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-              {liveStatsData.map((item) => (
-                <motion.div
-                  key={item.label}
-                  whileHover={{ y: -4, borderColor: "rgb(56, 189, 248)" }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => setStatIdx((prev) => (prev + 1) % 4)}
-                  title="Click to refresh metric"
-                  className="p-4 sm:p-5 rounded-2xl bg-white/92 backdrop-blur-md border border-sky-100 shadow-sm cursor-pointer text-center"
-                >
-                  <div className="h-9 overflow-hidden flex items-center justify-center">
-                    <AnimatePresence mode="wait">
-                      <motion.p
-                        key={`${item.label}-${statIdx}`}
-                        initial={{ y: 18, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: -18, opacity: 0 }}
-                        transition={{ duration: 0.32, ease: "easeInOut" }}
-                        className="text-2xl sm:text-3xl font-bold text-sky-600"
-                      >
-                        {item.values[statIdx]}
-                      </motion.p>
-                    </AnimatePresence>
-                  </div>
-                  <p className="mt-1 text-xs font-semibold text-slate-600">
-                    {item.label}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
+
           </div>
         </section>
 
@@ -275,7 +221,7 @@ export default function About() {
               <p className="mt-4 text-slate-600 leading-relaxed text-sm sm:text-base">
                 Modern teams waste countless hours juggling brittle spreadsheets,
                 slow internal portals, and disconnected SaaS tools. We built
-                SecMento to change that—giving businesses a unified foundation
+                SecMento to change that giving businesses a unified foundation
                 that just works.
               </p>
               <p className="mt-2.5 text-slate-600 leading-relaxed text-sm">
@@ -423,7 +369,7 @@ export default function About() {
               <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-slate-900">
                 Milestones of steady <span className="text-sky-600">innovation</span>
               </h2>
-              <p className="mt-1.5 text-xs sm:text-sm text-slate-500">
+              <p className="mt-1.5 text-xs sm:text-sm text-slate-900 font-semibold">
                 Tap any milestone below to highlight it
               </p>
             </motion.div>
@@ -518,8 +464,8 @@ export default function About() {
 
       <p className="mt-4 text-slate-600 leading-relaxed text-sm sm:text-base">
         Most teams run GRC across brittle spreadsheets, slow portals and
-        disconnected tools — and hire a separate consultant every audit season.
-        We built SecMento — evolving from our earlier product, Ektara — to
+        disconnected tools and hire a separate consultant every audit season.
+        We built SecMento evolving from our earlier product, Ektara to
         bring the whole lifecycle into a single, evidence-backed workspace, and
         to offer the hands-on audit assistance that usually comes from a
         different vendor entirely.
@@ -528,7 +474,7 @@ export default function About() {
       <ul className="mt-4 space-y-1.5 text-slate-700 text-xs sm:text-sm font-medium">
         <li>• Continuous control monitoring, not point-in-time</li>
         <li>• Versioned evidence with a full audit trail</li>
-        <li>• AI that assists — a human always approves</li>
+        <li>• AI that assists a human always approves</li>
         <li>• Consultants who work inside the same platform you keep</li>
       </ul>
 

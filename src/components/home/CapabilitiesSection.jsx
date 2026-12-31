@@ -25,7 +25,7 @@ const capabilities = [
 
 export default function CapabilitiesSection() {
   return (
-    <section className="py-16">
+    <section className="py-16 -mt-15">
       <div className="max-w-[1120px] mx-auto px-5 text-center">
         <span className="inline-flex items-center gap-2 bg-sky-50 text-sky-600 font-bold text-[13px] px-3.5 py-1.5 rounded-full">
           <LayoutGrid className="w-4 h-4" /> Platform capabilities

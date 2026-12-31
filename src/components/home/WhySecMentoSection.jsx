@@ -5,7 +5,7 @@ import { PlusSquare, Check } from "lucide-react";
 const checks = [
   "Continuous control monitoring, not point-in-time",
   "Versioned evidence with a full audit trail",
-  "AI that assists — a human always approves",
+  "AI that assists a human always approves",
 ];
 
 export default function WhySecMentoSection() {

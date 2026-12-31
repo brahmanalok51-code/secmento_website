@@ -131,7 +131,7 @@ export default function IntegrationsSection() {
           transition={{ duration: 0.5, delay: 0.06 }}
           className="text-2xl sm:text-3xl lg:text-[40px] font-semibold tracking-tight text-slate-900 mt-4 mb-3.5 leading-[1.2]"
         >
-          Connect your cloud — detect risk{" "}
+          Connect your cloud detect risk{" "}
           <span className="inline-block relative align-bottom min-w-[180px] sm:min-w-[230px] text-left overflow-hidden h-[1.25em]">
             <AnimatePresence mode="wait">
               <motion.span
@@ -157,7 +157,7 @@ export default function IntegrationsSection() {
           className="text-sm sm:text-[16px] text-slate-600 max-w-2xl mx-auto leading-relaxed"
         >
           SecMento integrates with your cloud and productivity platforms to pull
-          configuration, posture and vulnerability signals automatically — so
+          configuration, posture and vulnerability signals automatically so
           control status and findings stay live, with no manual uploads.
         </motion.p>
 

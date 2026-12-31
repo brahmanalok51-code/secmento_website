@@ -16,7 +16,6 @@ import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import PageLoader from "../components/PageLoader";
-import SecMento3DBackground from "../components/SecMento3DBackground";
 
 import home2Img from "../assets/home_2.svg";
 import HeroSection from "../components/home/HeroSection";
@@ -138,10 +137,6 @@ export default function Home() {
         className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-sky-400 via-[#0284c7] to-cyan-500 origin-left z-[60] pointer-events-none"
       />
 
-      {/* Shared 3D Audit Canvas */}
-      <div className="fixed inset-0 z-0 pointer-events-none opacity-85">
-        <SecMento3DBackground />
-      </div>
 
       {/* Floating Header */}
       <div className="relative z-50">
@@ -152,8 +147,6 @@ export default function Home() {
         <HeroSection />
         <FrameworksSection />
 
-        {/* ================= INTERACTIVE AUDIT WORKFLOW SWITCHER ================= */}
-<AuditWorkflowSection/>
 
         {/* ================= SECTION 2: AUDIT AUTOMATION ================= */}
         <AuditAutomationSection />

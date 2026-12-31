@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -11,89 +11,116 @@ import {
   Lock,
   TrendingUp,
   Play,
+  CheckCircle2,
 } from "lucide-react";
+import img1 from "../../assets/home-audit-1.jpeg";
+import img2 from "../../assets/home-audit-2.jpeg";
+import img3 from "../../assets/home-audit-3.jpeg";
+import img4 from "../../assets/gome-risk.jpeg";
 
 const SLIDES = [
   {
     id: 1,
-    badge: "APP SECURITY & COMPLIANCE",
-    title: "Built-In Security for Modern Apps",
-    highlight: "Built-In Security",
+    badge: "AUDIT-READY REPORTING",
+    title: "Audit-Ready Reports in One Single Click",
+    highlight: "Audit-Ready Reports",
     description:
-      "Start compliance early with practical app security checks, policy mapping, and audit-ready documentation as you build.",
-    image:
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80",
-    statValue: "ISO 27001",
-    statLabel: "Aligned Controls",
-    ctaPrimary: "Explore Security",
+      "Transform your audit and compliance reporting with intelligent automation. Consolidate audit evidence, monitor control effectiveness, identify compliance gaps, and generate structured audit reports instantly. Gain centralized visibility across subsidiaries and business units, simplify regulatory reporting, eliminate manual documentation, and stay audit-ready for internal and external audits anytime, anywhere with SecMento.",
+    highlights: [
+      "Consolidate audit evidence & monitor control effectiveness",
+      "Centralized visibility across subsidiaries and business units",
+      "Generate structured audit reports instantly with SecMento",
+    ],
+    image: img1,
+    statValue: "1 Click",
+    statLabel: "Audit-Ready Reports",
+    ctaPrimary: "Explore Reporting",
     ctaSecondary: "Watch Demo",
-    icon: ShieldCheck,
+    icon: FileCheck2,
     accent: "from-emerald-600 to-teal-600",
     badgeStyle: "bg-emerald-50 border-emerald-200 text-emerald-700",
   },
   {
     id: 2,
-    badge: "CONTINUOUS CODE & RISK CHECKS",
-    title: "Catch App Gaps Before Release",
-    highlight: "Catch App Gaps",
+    badge: "ENTERPRISE GOVERNANCE",
+    title: "Strengthen Governance Across Every Team",
+    highlight: "Strengthen Governance",
     description:
-      "Spot auth flaws, misconfigurations, and exposed secrets early in your workflow without slowing down shipping.",
+      "Bring policies, controls, and accountability together on a single platform. Map organisational policies to compliance frameworks, assign control owners, track implementation, and monitor governance activities in real time. SecMento replaces fragmented spreadsheets with structured workflows, centralized oversight, and traceable audit records to drive consistent governance and compliance across your enterprise.",
+    highlights: [
+      "Map organisational policies to compliance frameworks",
+      "Assign control owners & track implementation in real time",
+      "Structured workflows with traceable audit records",
+    ],
     image:
-      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80",
-    statValue: "Early",
-    statLabel: "Drift Detection",
-    ctaPrimary: "View Checks",
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1920&q=80",
+    statValue: "100%",
+    statLabel: "Policy Accountability",
+    ctaPrimary: "View Governance",
     ctaSecondary: "See Workflow",
-    icon: BarChart3,
+    icon: ClipboardCheck,
     accent: "from-sky-600 to-indigo-600",
     badgeStyle: "bg-sky-50 border-sky-200 text-sky-700",
   },
   {
     id: 3,
-    badge: "EVIDENCE & AUDIT TRAIL",
-    title: "Keep Proof Ready for Reviews",
-    highlight: "Keep Proof Ready",
+    badge: "PROACTIVE RISK PREVENTION",
+    title: "Detect Anomalies Before They Become Risks",
+    highlight: "Detect Anomalies",
     description:
-      "Collect versioned security policies, control tests, and change logs in one place for faster customer and auditor reviews.",
-    image:
-      "https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1920&q=80",
-    statValue: "1 Vault",
-    statLabel: "Evidence Trail",
+      "Turn continuous monitoring into proactive risk prevention. Identify compliance gaps, control deviations, and emerging risks early. Empower your GRC teams with timely risk insights, automated alerts, and actionable intelligence to strengthen internal controls, mitigate potential penalties, and maintain continuous audit readiness across your organisation from SecMento GRC application.",
+    highlights: [
+      "Identify compliance gaps and control deviations early",
+      "Timely risk insights with automated deviation alerts",
+      "Strengthen internal controls & prevent regulatory violations",
+    ],
+    image: img4,
+    statValue: "24/7",
+    statLabel: "Risk Monitoring",
     ctaPrimary: "Book Walkthrough",
     ctaSecondary: "View Scope",
-    icon: FileCheck2,
+    icon: TrendingUp,
     accent: "from-teal-600 to-emerald-600",
     badgeStyle: "bg-teal-50 border-teal-200 text-teal-700",
   },
   {
     id: 4,
-    badge: "SOC 2 & DPDP FOUNDATIONS",
-    title: "Practical Controls for Growing Teams",
-    highlight: "Practical Controls",
+    badge: "GOVERNANCE. RISK. COMPLIANCE. CONTROL.",
+    title: "Unified GRC for Modern Enterprises",
+    highlight: "Unified GRC",
     description:
-      "Map app permissions, access reviews, and data-handling policies to core security requirements without heavy spreadsheets.",
-    image:
-      "https://images.unsplash.com/photo-1563206767-5b18f218e8de?auto=format&fit=crop&w=1920&q=80",
-    statValue: "SOC 2",
-    statLabel: "Readiness Path",
-    ctaPrimary: "Explore Scope",
+      "Transform the way your organization manages governance, risk, and compliance with a unified, intelligent GRC platform. Centralize policies, streamline risk assessments, automate compliance workflows, and strengthen internal controls through a single integrated solution. Enhance your teams with actionable insights, structured accountability, and continuous audit readiness while reducing manual effort and improving operational efficiency.",
+    highlights: [
+      "Centralize policies & streamline risk assessments",
+      "Automate compliance workflows in one integrated solution",
+      "Reduce manual effort & improve operational efficiency",
+    ],
+    image: img3,
+    statValue: "Unified",
+    statLabel: "GRC Platform",
+    ctaPrimary: "Explore Platform",
     ctaSecondary: "Controls Guide",
-    icon: ClipboardCheck,
+    icon: BarChart3,
     accent: "from-indigo-600 to-blue-600",
     badgeStyle: "bg-indigo-50 border-indigo-200 text-indigo-700",
   },
   {
     id: 5,
-    badge: "ZERO-TRUST APP ACCESS",
-    title: "Protect APIs, Tokens & Tenant Data",
-    highlight: "Protect APIs",
+    badge: "INTERNAL CONTROLS MANAGEMENT",
+    title: "Define, Map & Monitor Internal Controls",
+    highlight: "Internal Controls",
     description:
-      "Enforce least-privilege roles, encrypted secrets, and tenant boundaries across every service your app depends on.",
+      "Define, map, and monitor internal controls across business processes and compliance frameworks. Track control owners, testing schedules, effectiveness, and exceptions while maintaining evidence and remediation records. Improve accountability, reduce control gaps, and strengthen operational assurance. In SecMento you can assign a control task to relevant team and manage them as per compliance.",
+    highlights: [
+      "Track control owners, testing schedules & effectiveness",
+      "Maintain evidence, exceptions & remediation records",
+      "Assign control tasks directly to relevant teams",
+    ],
     image:
-      "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1920&q=80",
-    statValue: "RBAC",
-    statLabel: "Least Privilege",
-    ctaPrimary: "Check Posture",
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1920&q=80",
+    statValue: "Control",
+    statLabel: "Operational Assurance",
+    ctaPrimary: "Check Controls",
     ctaSecondary: "Security Notes",
     icon: Lock,
     accent: "from-emerald-600 to-cyan-600",
@@ -101,24 +128,26 @@ const SLIDES = [
   },
   {
     id: 6,
-    badge: "REMEDIATION & CAPA",
-    title: "Close Findings Without Release Drag",
-    highlight: "Close Findings",
+    badge: "CYBERSECURITY & INFORMATION SECURITY",
+    title: "Turn Security Into Strategic Growth",
+    highlight: "Strategic Growth",
     description:
-      "Assign owners, verify fixes, and track corrective actions to closure so security stays part of every sprint.",
-    image:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=80",
-    statValue: "CAPA",
-    statLabel: "Verified Fixes",
+      "Integrate cybersecurity risk management with governance and compliance processes. Monitor security controls, manage information security risks, track vulnerabilities and corrective actions, and align security practices with relevant frameworks and regulatory requirements to strengthen enterprise security posture.",
+    highlights: [
+      "Integrate cybersecurity risk with governance & compliance",
+      "Track vulnerabilities and corrective actions end to end",
+      "Align security practices with regulatory frameworks",
+    ],
+    image: img2,
+    statValue: "InfoSec",
+    statLabel: "Enterprise Posture",
     ctaPrimary: "Schedule Demo",
     ctaSecondary: "Talk to Us",
-    icon: TrendingUp,
+    icon: ShieldCheck,
     accent: "from-blue-600 to-teal-600",
     badgeStyle: "bg-blue-50 border-blue-200 text-blue-700",
   },
 ];
-
-const SLIDE_DURATION = 3000; // 3 seconds per slide
 
 export default function AuditHeroSlider() {
   const [current, setCurrent] = useState(0);
@@ -127,18 +156,13 @@ export default function AuditHeroSlider() {
   const prevSlide = () =>
     setCurrent((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % SLIDES.length);
-    }, SLIDE_DURATION);
-    return () => clearInterval(timer);
-  }, [current]);
-
   const activeSlide = SLIDES[current];
-  const IconComponent = activeSlide.icon;
 
   return (
-    <section className="relative w-full min-h-[92vh] bg-slate-50 text-slate-900 overflow-hidden flex items-center mt-13">
+    <section
+      style={{ fontFamily: "'Figtree', sans-serif" }}
+      className="relative w-full h-[calc(100vh-4.5rem)] min-h-[560px] max-h-[820px] bg-slate-50 text-slate-900 overflow-hidden flex items-center mt-25"
+    >
       {/* Background Sliding Images with Soft Light Overlay */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -163,8 +187,8 @@ export default function AuditHeroSlider() {
       <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-emerald-200/40 rounded-full blur-[120px] z-0" />
       <div className="pointer-events-none absolute bottom-0 right-0 w-[30rem] h-[30rem] bg-sky-200/45 rounded-full blur-[140px] z-0" />
 
-      {/* Main Content Container (added pt-32 md:pt-36 so it clears the fixed header) */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full pt-32 md:pt-36 pb-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      {/* Main Content Container */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 w-full pt-16 md:pt-20 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Left: Changing Audit Text */}
         <div className="lg:col-span-7">
           <AnimatePresence mode="wait">
@@ -175,48 +199,49 @@ export default function AuditHeroSlider() {
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              {/* Animated Light Badge */}
-              <div
-                className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border backdrop-blur-md shadow-sm mb-6 ${activeSlide.badgeStyle}`}
-              >
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <IconComponent className="w-4 h-4" />
-                <span className="text-xs font-bold tracking-widest uppercase">
-                  {activeSlide.badge}
-                </span>
-              </div>
-
-              {/* Dynamic Headline (Slightly more compact) */}
-              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-[1.14] tracking-tight text-slate-900 mb-6">
+              {/* Dynamic Headline */}
+              <h1 className="text-xl sm:text-2xl lg:text-[28px] xl:text-[31px] font-extrabold leading-tight tracking-tight text-slate-900 mb-3 lg:whitespace-nowrap">
                 <span
                   className={`bg-gradient-to-r ${activeSlide.accent} bg-clip-text text-transparent`}
                 >
                   {activeSlide.highlight}
                 </span>{" "}
-                <br className="hidden sm:block" />
                 {activeSlide.title.replace(activeSlide.highlight, "").trim()}
               </h1>
 
               {/* Dynamic Subtitle */}
-              <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed mb-8">
+              <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed mb-3.5">
                 {activeSlide.description}
               </p>
 
+              {/* Expanded Pillar Points */}
+              <ul className="space-y-1.5 max-w-xl mb-5">
+                {activeSlide.highlights.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-2 text-xs sm:text-[13px] font-medium text-slate-700"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
               {/* CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
-                  href="/services.html"
-                  className={`group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r ${activeSlide.accent} text-white font-semibold text-sm sm:text-base shadow-lg shadow-emerald-600/20 hover:shadow-emerald-600/35 hover:scale-[1.02] transition-all cursor-pointer`}
+                  href="/platform.html"
+                  className={`group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r ${activeSlide.accent} text-white font-semibold text-xs sm:text-sm shadow-md shadow-emerald-600/20 hover:shadow-emerald-600/35 hover:scale-[1.02] transition-all cursor-pointer`}
                 >
                   {activeSlide.ctaPrimary}
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </a>
 
                 <a
                   href="/contact.html"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/80 border border-slate-200 backdrop-blur-md text-slate-800 font-semibold text-sm sm:text-base shadow-sm hover:bg-white hover:border-slate-300 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/80 border border-slate-200 backdrop-blur-md text-slate-800 font-semibold text-xs sm:text-sm shadow-sm hover:bg-white hover:border-slate-300 transition-all cursor-pointer"
                 >
-                  <Play className="w-4 h-4 text-emerald-600 fill-emerald-600" />
+                  <Play className="w-3.5 h-3.5 text-emerald-600 fill-emerald-600" />
                   {activeSlide.ctaSecondary}
                 </a>
               </div>
@@ -236,15 +261,15 @@ export default function AuditHeroSlider() {
               className="relative"
             >
               {/* Framed Sliding Image */}
-              <div className="relative rounded-2xl overflow-hidden border-4 border-white shadow-2xl shadow-slate-900/15 aspect-[4/3] bg-white">
+              <div className="relative rounded-2xl overflow-hidden border-4 border-white shadow-xl shadow-slate-900/15 aspect-[16/11] max-h-[320px] w-full bg-white">
                 <img
                   src={activeSlide.image}
                   alt={activeSlide.title}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-white text-slate-800 shadow-sm">
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                  <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-white text-slate-800 shadow-sm">
                     0{activeSlide.id} / 0{SLIDES.length} — Live Assurance
                   </span>
                 </div>
@@ -255,14 +280,14 @@ export default function AuditHeroSlider() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.4 }}
-                className="absolute -bottom-6 -left-6 px-5 py-4 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200 shadow-xl shadow-slate-900/10"
+                className="absolute -bottom-4 -left-4 px-4 py-3 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200 shadow-lg shadow-slate-900/10"
               >
                 <div
-                  className={`text-3xl font-extrabold bg-gradient-to-r ${activeSlide.accent} bg-clip-text text-transparent`}
+                  className={`text-2xl font-extrabold bg-gradient-to-r ${activeSlide.accent} bg-clip-text text-transparent`}
                 >
                   {activeSlide.statValue}
                 </div>
-                <div className="text-xs text-slate-600 font-semibold mt-0.5">
+                <div className="text-[11px] text-slate-600 font-semibold mt-0.5">
                   {activeSlide.statLabel}
                 </div>
               </motion.div>
@@ -271,51 +296,52 @@ export default function AuditHeroSlider() {
         </div>
       </div>
 
-      {/* Bottom Controls: 6 Slide Progress Bars + Prev/Next Arrows */}
-      <div className="absolute bottom-6 left-0 right-0 z-20 max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between gap-4">
-        {/* Progress Dots / Bars */}
+      {/* Bottom Controls: 6 Slide Selector Bars + Prev/Next Arrows (Manual Only) */}
+      <div className="absolute bottom-4 left-0 right-0 z-20 max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5 flex-1 max-w-md">
-          {SLIDES.map((slide, index) => (
-            <button
-              key={slide.id}
-              onClick={() => setCurrent(index)}
-              aria-label={`Go to slide ${index + 1}`}
-              className="relative h-2 flex-1 rounded-full bg-slate-300/80 overflow-hidden cursor-pointer"
-            >
-              {index === current && (
-                <motion.div
-                  key={`progress-${current}`}
-                  initial={{ width: "0%" }}
-                  animate={{ width: "100%" }}
-                  transition={{
-                    duration: SLIDE_DURATION / 1000,
-                    ease: "linear",
-                  }}
-                  className={`h-full bg-gradient-to-r ${activeSlide.accent}`}
-                />
-              )}
-              {index < current && (
-                <div className="h-full w-full bg-slate-500/70" />
-              )}
-            </button>
-          ))}
+          {SLIDES.map((slide, index) => {
+            const isActive = index === current;
+            const isPassed = index < current;
+
+            return (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setCurrent(index)}
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={isActive ? "true" : undefined}
+                className="relative h-2 flex-1 rounded-full bg-slate-300/80 overflow-hidden cursor-pointer transition-colors hover:bg-slate-400/80"
+              >
+                {isActive && (
+                  <div
+                    className={`h-full w-full bg-gradient-to-r ${activeSlide.accent}`}
+                  />
+                )}
+                {isPassed && (
+                  <div className="h-full w-full bg-slate-500/70" />
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {/* Prev / Next Buttons */}
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={prevSlide}
             aria-label="Previous slide"
-            className="p-2.5 rounded-full bg-white border border-slate-200 text-slate-700 shadow-sm hover:bg-slate-100 transition-colors cursor-pointer"
+            className="p-2 rounded-full bg-white border border-slate-200 text-slate-700 shadow-sm hover:bg-slate-100 transition-colors cursor-pointer"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-4 h-4" />
           </button>
           <button
+            type="button"
             onClick={nextSlide}
             aria-label="Next slide"
-            className="p-2.5 rounded-full bg-white border border-slate-200 text-slate-700 shadow-sm hover:bg-slate-100 transition-colors cursor-pointer"
+            className="p-2 rounded-full bg-white border border-slate-200 text-slate-700 shadow-sm hover:bg-slate-100 transition-colors cursor-pointer"
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </div>

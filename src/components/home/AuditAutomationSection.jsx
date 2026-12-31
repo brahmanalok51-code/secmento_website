@@ -158,88 +158,85 @@ export default function AuditAutomationSection() {
       {/* Main 7xl Open Grid (No Heavy Outer Box) */}
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[0.95fr_1.15fr] gap-12 xl:gap-16 items-center">
         {/* Left Column: Open Glass Typography */}
-        <div className="space-y-4">
-          {/* Smaller, Clean Heading */}
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ delay: 0.08, duration: 0.55 }}
-            className="text-[24px] sm:text-[28px] xl:text-[32px] font-semibold tracking-tight text-slate-900 leading-[1.25]"
-          >
-            Run it yourself, or{" "}
-            <span className="inline-block relative align-bottom min-w-[180px] sm:min-w-[235px] overflow-hidden h-[1.28em]">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={ROTATING_WORDS[wordIndex]}
-                  initial={{ y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -20, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="inline-block bg-gradient-to-r from-sky-600 to-emerald-600 bg-clip-text text-transparent font-semibold whitespace-nowrap"
-                >
-                  {ROTATING_WORDS[wordIndex]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-          </motion.h2>
+       <div className="space-y-4 max-w-lg">
+  {/* Smaller, Clean Heading — Single Line */}
+  <motion.h1
+    initial={{ opacity: 0, y: 16 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.3 }}
+    transition={{ delay: 0.08, duration: 0.55 }}
+    className="text-[24px] sm:text-[26px] xl:text-[30px] font-bold tracking-tight text-slate-900 leading-[1.25] whitespace-nowrap"
+  >
+    <span>Run it yourself, or </span>
+    <span className="inline-block relative overflow-hidden h-[1.25em] align-bottom">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={ROTATING_WORDS[wordIndex]}
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -20, opacity: 0 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="inline-block bg-gradient-to-r from-sky-600 to-emerald-600 bg-clip-text text-transparent font-semibold whitespace-nowrap"
+        >
+          {ROTATING_WORDS[wordIndex]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ delay: 0.14, duration: 0.55 }}
-            className="space-y-2.5 text-slate-600 leading-[1.7] text-[15px] max-w-lg"
-          >
-            <p className="text-xs font-semibold uppercase tracking-wider text-sky-700">
-              Two ways we help
-            </p>
-            <p>
-              Most GRC vendors sell you software and leave you to find a
-              separate consultant and auditor. SecMento does both so you can
-              self-serve, or bring in our practitioners for as much of the
-              journey as you need.
-            </p>
-          </motion.div>
+  <motion.div
+    initial={{ opacity: 0, y: 14 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.3 }}
+    transition={{ delay: 0.14, duration: 0.55 }}
+    className="space-y-2.5 text-slate-800 leading-[1.65] text-[15px] font-normal max-w-lg"
+  >
+    <p className="text-pretty">
+      Most GRC vendors sell you software and leave you to find a separate
+      consultant and auditor. SecMento does both so you can self-serve, or
+      bring in our practitioners for as much of the journey as you need.
+    </p>
+  </motion.div>
 
-          <motion.ul
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="pt-1 space-y-2.5"
-          >
-            {CHECKLIST_ITEMS.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-2.5 text-slate-700 font-medium text-[14px]"
-              >
-                <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </motion.ul>
+  <motion.ul
+    initial={{ opacity: 0, y: 14 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.3 }}
+    transition={{ delay: 0.2, duration: 0.5 }}
+    className="pt-1 space-y-2.5 max-w-lg"
+  >
+    {CHECKLIST_ITEMS.map((item) => (
+      <li
+        key={item}
+        className="flex items-start gap-2.5 text-slate-700 font-medium text-[14px] leading-[1.55] text-pretty"
+      >
+        <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0 mt-1" />
+        <span className="flex-1 min-w-0">{item}</span>
+      </li>
+    ))}
+  </motion.ul>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.28, duration: 0.5 }}
-            className="pt-3 flex flex-wrap items-center gap-4"
-          >
-            <a
-              href="/services.html"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-semibold hover:bg-sky-600 shadow-lg shadow-slate-900/15 transition-all"
-            >
-              Explore audit modules
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              Continuous audit readiness
-            </span>
-          </motion.div>
-        </div>
+  <motion.div
+    initial={{ opacity: 0, y: 14 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ delay: 0.28, duration: 0.5 }}
+    className="pt-3 flex flex-wrap items-center gap-4"
+  >
+    <a
+      href="/services.html"
+      className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-semibold hover:bg-sky-600 shadow-lg shadow-slate-900/15 transition-all"
+    >
+      Explore audit modules
+      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+    </a>
+    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+      <ShieldCheck className="w-4 h-4 text-emerald-600" />
+      Continuous audit readiness
+    </span>
+  </motion.div>
+</div>
+
 
         {/* Right Column: Center Phone Frame + Left & Right Swapping Preview Cards */}
         <motion.div

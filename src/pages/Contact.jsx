@@ -113,7 +113,7 @@ export default function Contact() {
 
       <main className="relative z-10 flex-grow -mt-[65px]">
         {/* ================= SECTION 1: AUDIT HERO (CLEAR HEADER GAP + COMPACT SVG) ================= */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-sky-100/75 via-sky-50/55 to-white/75 pt-36 pb-16 lg:pt-44 lg:pb-20">
+        <section className="relative overflow-hidden bg-gradient-to-b from-sky-100/75 via-sky-50/55 to-white/75 pt-36 pb-16 lg:pt-44 lg:pb-20 mt-10">
           {/* Ambient Moving Orbs */}
           <motion.div
             animate={{ x: [0, 26, 0], y: [0, -18, 0], scale: [1, 1.06, 1] }}
@@ -229,8 +229,11 @@ export default function Contact() {
         </section>
 
         {/* ================= SECTION 2: CONTACT CARDS + INTERACTIVE FORM ================= */}
-        <section className="py-16 lg:py-24 bg-white/70 backdrop-blur-[1px]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-10 items-start">
+<section
+  id="demo-form"
+  className="py-16 lg:py-24 bg-white/70 backdrop-blur-[1px] scroll-mt-32 sm:scroll-mt-36"
+>
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-10 items-start">
             {/* Left Info Cards */}
             <motion.div
               initial="hidden"

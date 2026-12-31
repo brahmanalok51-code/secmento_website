@@ -29,13 +29,13 @@ export default function CtaBannerSection() {
               href="/contact.html"
               className="inline-flex items-center gap-2 font-bold text-[15px] px-6 py-3.5 rounded-full bg-sky-600 text-white shadow-lg shadow-sky-600/30 hover:bg-sky-700 transition-all"
             >
-              Book a demo <ArrowRight className="w-4 h-4" />
+              Book a 30 Minute Demo <ArrowRight className="w-4 h-4" />
             </a>
             <a
               href="/contact.html"
               className="inline-flex items-center gap-2 font-bold text-[15px] px-6 py-3.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-slate-300 transition-all"
             >
-              Talk to our team
+              Talk to our Sales Team
             </a>
           </div>
         </motion.div>

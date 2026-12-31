@@ -65,7 +65,7 @@ export default function ModulesCatalogueSection() {
             Depth in every pillar of <span className="text-sky-600">GRC</span>
           </h2>
           <p className="text-[16.5px] text-slate-500 max-w-[620px] mx-auto">
-            A tour of the core modules — each with its own workflows, evidence and reporting.
+            A tour of the core modules each with its own workflows, evidence and reporting.
           </p>
         </div>
 
@@ -187,7 +187,7 @@ export default function ModulesCatalogueSection() {
               Vendor management &amp; TPRM
             </h3>
             <p className="text-[15px] text-slate-500 mb-4">
-              Manage third-party risk end to end — onboard, assess, score and
+              Manage third-party risk end to end onboard, assess, score and
               continuously monitor every vendor, with residual risk tracked to
               closure.
             </p>

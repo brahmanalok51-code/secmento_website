@@ -3,9 +3,9 @@ import { motion } from "framer-motion";
 
 const metrics = [
   { n: "20+", l: "Integrated GRC modules" },
-  { n: "10+", l: "Frameworks mapped" },
-  { n: "1", l: "Source of truth" },
-  { n: "24/7", l: "Continuous monitoring" },
+  { n: "35+", l: "Frameworks mapped" },
+  { n: "1", l: "Source of truth for All Audits" },
+  { n: "24/7", l: "Continues Compliance Monitoring" },
 ];
 
 export default function MetricsBandSection() {

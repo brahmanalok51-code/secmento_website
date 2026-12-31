@@ -39,12 +39,11 @@ const EASE = [0.22, 1, 0.36, 1];
 const COMPLIANCE_MODULES = [
   {
     id: "ccm",
-    emoji: "📈",
     title: "Continuous Controls Monitoring",
     short: "CCM",
     icon: TrendingUp,
     description:
-      "Instead of checking controls once a year, SecMento re-tests them on a schedule — combining automated signals from your connected tools with manual checks — and shows a live control-health score.",
+      "Instead of checking controls once a year, SecMento re-tests them on a schedule combining automated signals from your connected tools with manual checks and shows a live control-health score.",
     bullets: [
       "Automated & manual tests tied to a cadence",
       "Live pass / review / fail status per control",
@@ -55,7 +54,6 @@ const COMPLIANCE_MODULES = [
   },
   {
     id: "mapping",
-    emoji: "🧭",
     title: "Control Mapping",
     short: "Mapping",
     icon: Compass,
@@ -70,12 +68,11 @@ const COMPLIANCE_MODULES = [
   },
   {
     id: "audits",
-    emoji: "🗂️",
     title: "Internal & External Audits",
     short: "Audits",
     icon: FolderKanban,
     description:
-      "Run the full audit lifecycle in one place — scope the engagement, sample evidence, record findings, and give external auditors a clean, read-only walkthrough.",
+      "Run the full audit lifecycle in one place scope the engagement, sample evidence, record findings, and give external auditors a clean, read-only walkthrough.",
     bullets: [
       "Audit planning, scheduling & scoping",
       "Evidence sampling with reviewer sign-off",
@@ -85,12 +82,11 @@ const COMPLIANCE_MODULES = [
   },
   {
     id: "gaps",
-    emoji: "🔁",
     title: "Gap Findings",
     short: "Gap Findings",
     icon: Repeat,
     description:
-      "Every gap or finding becomes a tracked action with an owner, a due date and a status — followed from the moment it's raised all the way to verified closure with evidence.",
+      "Every gap or finding becomes a tracked action with an owner, a due date and a status followed from the moment it's raised all the way to verified closure with evidence.",
     bullets: [
       "Owner, due date & current status on every gap",
       "Root-cause notes and remediation steps",
@@ -100,12 +96,11 @@ const COMPLIANCE_MODULES = [
   },
   {
     id: "vault",
-    emoji: "📁",
     title: "Evidence Vault",
     short: "Vault",
     icon: FolderLock,
     description:
-      "A single, versioned home for every piece of evidence, access-controlled and tied to the requirement it supports — so you never chase screenshots across folders and inboxes again.",
+      "A single, versioned home for every piece of evidence, access-controlled and tied to the requirement it supports so you never chase screenshots across folders and inboxes again.",
     bullets: [
       "Version history with reviewer notes",
       "Role-based access to each item",
@@ -115,12 +110,11 @@ const COMPLIANCE_MODULES = [
   },
   {
     id: "policies",
-    emoji: "📝",
     title: "Policy Management",
     short: "Policies",
     icon: FileText,
     description:
-      "Author, version and publish policies, map them to the controls they support, and track employee attestations — with LOKO available to draft and refine the wording.",
+      "Author, version and publish policies, map them to the controls they support, and track employee attestations with LOKO available to draft and refine the wording.",
     bullets: [
       "Drafting & version control",
       "Review / approval workflow",
@@ -130,7 +124,6 @@ const COMPLIANCE_MODULES = [
   },
   {
     id: "access",
-    emoji: "✅",
     title: "Access Reviews",
     short: "Access",
     icon: CheckCircle2,
@@ -145,12 +138,11 @@ const COMPLIANCE_MODULES = [
   },
   {
     id: "trail",
-    emoji: "🧾",
     title: "Audit Trail",
     short: "Audit Trail",
     icon: ReceiptText,
     description:
-      "An immutable, timestamped activity log across every module records who changed what and when — giving reviewers a defensible history they can trust.",
+      "An immutable, timestamped activity log across every module records who changed what and whens giving reviewers a defensible history they can trust.",
     bullets: [
       "Who / what / when on every change",
       "Tamper-evident, append-only history",
@@ -160,7 +152,6 @@ const COMPLIANCE_MODULES = [
   },
   {
     id: "packs",
-    emoji: "📦",
     title: "Export-ready Packs",
     short: "Export Packs",
     icon: PackageCheck,
@@ -178,7 +169,6 @@ const COMPLIANCE_MODULES = [
 const RISK_MODULES = [
   {
     id: "risk-register",
-    emoji: "⚖️",
     title: "Risk Register",
     icon: Scale,
     description:
@@ -193,7 +183,6 @@ const RISK_MODULES = [
   },
   {
     id: "bia",
-    emoji: "🏢",
     title: "Business Impact Analysis (BIA)",
     icon: Building2,
     description:
@@ -358,7 +347,6 @@ export default function Platform() {
 
   return (
     <>
-    <Header/>
     <div
       ref={containerRef}
       style={{ fontFamily: "'Figtree', sans-serif" }}
@@ -377,247 +365,12 @@ export default function Platform() {
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         className="pointer-events-none fixed top-20 left-[8%] w-96 h-96 rounded-full bg-sky-200/35 blur-[120px] z-0"
       />
-      <motion.div
+      <motion.div 
         animate={{ x: [0, -20, 0], y: [0, 18, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         className="pointer-events-none fixed bottom-16 right-[8%] w-[28rem] h-[28rem] rounded-full bg-emerald-200/30 blur-[130px] z-0"
       />
 
-      {/* 1. HERO SECTION */}
-      <section className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-32 pb-16 lg:pt-40 lg:pb-20 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: EASE }}
-        >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-sky-200/80 text-sky-700 text-xs font-bold tracking-widest uppercase shadow-sm backdrop-blur-md">
-            <ShieldCheck className="w-4 h-4 text-sky-600" />
-            THE PLATFORM
-          </span>
-
-          <h1 className="mt-5 text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12] max-w-3xl mx-auto">
-            Depth in every pillar of{" "}
-            <span className="bg-gradient-to-r from-sky-600 via-cyan-600 to-emerald-600 bg-clip-text text-transparent">
-              GRC
-            </span>
-          </h1>
-
-          <p className="mt-5 text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            A connected set of modules — each with its own workflows, evidence
-            and reporting — sharing one control library across every framework.
-            Below is what each module does, the capabilities inside it, and the
-            outcome it delivers.
-          </p>
-        </motion.div>
-
-        {/* Smooth Scrolling Quick-Jump Chips */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.5 }}
-          className="mt-8 flex flex-wrap justify-center gap-2.5"
-        >
-          {[
-            { label: "Compliance & Audit", href: "#compliance-audit" },
-            { label: "Risk & Resilience", href: "#risk-resilience" },
-            { label: "TPRM, SecOps & Privacy", href: "#pillars" },
-            { label: "Integrations", href: "#integrations" },
-            { label: "Onboarding", href: "#onboarding" },
-          ].map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="px-4 py-2 rounded-full bg-white/85 border border-slate-200/80 text-xs sm:text-sm font-semibold text-slate-700 hover:border-sky-400 hover:text-sky-700 shadow-xs backdrop-blur-md transition-all"
-            >
-              {item.label}
-            </a>
-          ))}
-        </motion.div>
-      </section>
-
-      {/* 2. COMPLIANCE & AUDIT — Interactive Swapping Explorer */}
-      <section
-        id="compliance-audit"
-        className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5, ease: EASE }}
-          className="max-w-3xl mb-10"
-        >
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold uppercase tracking-wider">
-            Compliance &amp; audit
-          </span>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-            Turn a static control list into a{" "}
-            <span className="text-sky-600">living program</span>
-          </h2>
-          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-            The core of SecMento: one control library, continuously tested, with
-            every requirement backed by versioned evidence and a clear owner.
-          </p>
-        </motion.div>
-
-        {/* Interactive Swapping Spotlight */}
-        <div className="grid lg:grid-cols-12 gap-6 items-start">
-          {/* Left: Clickable Module Selector List */}
-          <div className="lg:col-span-5 flex flex-wrap lg:flex-col gap-2">
-            {COMPLIANCE_MODULES.map((mod, idx) => {
-              const isActive = idx === activeModuleIdx;
-              return (
-                <motion.button
-                  key={mod.id}
-                  type="button"
-                  onClick={() => setActiveModuleIdx(idx)}
-                  whileHover={{ x: 4 }}
-                  className={`relative text-left px-4 py-3 rounded-2xl border transition-all cursor-pointer flex items-center gap-3 ${
-                    isActive
-                      ? "bg-white border-sky-400 shadow-md shadow-sky-500/10 text-slate-900"
-                      : "bg-white/60 border-slate-200/70 text-slate-600 hover:bg-white/90 hover:border-sky-200"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeComplianceIndicator"
-                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                      className="absolute left-0 top-2.5 bottom-2.5 w-1 rounded-r-full bg-gradient-to-b from-sky-500 to-emerald-500"
-                    />
-                  )}
-                  <span className="text-lg shrink-0">{mod.emoji}</span>
-                  <span className="text-xs sm:text-sm font-semibold">
-                    {mod.title}
-                  </span>
-                </motion.button>
-              );
-            })}
-          </div>
-
-          {/* Right: Animated Swapping Detail Card */}
-          <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeModule.id}
-                initial={{ opacity: 0, y: 18, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -16, scale: 0.98 }}
-                transition={{ duration: 0.32, ease: EASE }}
-                className="rounded-3xl bg-white/92 backdrop-blur-xl border border-sky-100 p-6 sm:p-8 shadow-xl shadow-slate-900/5"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200/80 flex items-center justify-center text-sky-600">
-                    <ActiveModuleIcon className="w-6 h-6" />
-                  </div>
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700">
-                    0{activeModuleIdx + 1} / 0{COMPLIANCE_MODULES.length}
-                  </span>
-                </div>
-
-                <h3 className="mt-5 text-2xl font-bold text-slate-900">
-                  {activeModule.emoji} {activeModule.title}
-                </h3>
-
-                <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-                  {activeModule.description}
-                </p>
-
-                <ul className="mt-5 space-y-2.5">
-                  {activeModule.bullets.map((bullet, i) => (
-                    <motion.li
-                      key={bullet}
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.05, duration: 0.25 }}
-                      className="flex items-start gap-2.5 text-sm text-slate-700 font-medium"
-                    >
-                      <Check className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
-                      <span>{bullet}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-700">
-                  <Sparkles className="w-4 h-4 text-emerald-600" />
-                  <span>Outcome: {activeModule.outcome}</span>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. RISK & RESILIENCE */}
-      <section
-        id="risk-resilience"
-        className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5 }}
-          className="max-w-3xl mb-10"
-        >
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-700 text-xs font-bold uppercase tracking-wider">
-            Risk &amp; resilience
-          </span>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-            Know your risks — and what matters most{" "}
-            <span className="text-sky-600">if things break</span>
-          </h2>
-          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Beyond controls, SecMento helps you record and treat risk, and
-            understand which processes are business-critical.
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {RISK_MODULES.map((mod, idx) => {
-            const Icon = mod.icon;
-            return (
-              <motion.div
-                key={mod.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: idx * 0.1, duration: 0.5, ease: EASE }}
-                whileHover={{ y: -5 }}
-                className="rounded-3xl bg-white/92 backdrop-blur-md border border-sky-100 p-6 sm:p-8 shadow-lg shadow-slate-900/5"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900">
-                    {mod.emoji} {mod.title}
-                  </h3>
-                </div>
-
-                <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-                  {mod.description}
-                </p>
-
-                <ul className="mt-4 space-y-2">
-                  {mod.bullets.map((b) => (
-                    <li
-                      key={b}
-                      className="flex items-start gap-2.5 text-sm text-slate-700"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-5 pt-4 border-t border-slate-100 text-xs font-bold text-emerald-700">
-                  Outcome: {mod.outcome}
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </section>
 
       {/* 4. SWAPPING PILLAR TABS (TPRM, SecOps, Privacy, Service Management) */}
       <section
@@ -692,137 +445,7 @@ export default function Platform() {
           </motion.div>
         </AnimatePresence>
       </section>
-
-      {/* 5. INTEGRATIONS */}
-      <section
-        id="integrations"
-        className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-10"
-        >
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold uppercase tracking-wider">
-            Integrations
-          </span>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-            Connect your cloud —{" "}
-            <span className="text-sky-600">detect risk continuously</span>
-          </h2>
-          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Read-only API connectors pull configuration, posture and identity
-            signals automatically, so control status and findings stay live with
-            no manual uploads. Here&apos;s what each type of connector does.
-          </p>
-        </motion.div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {INTEGRATIONS.map((int, idx) => {
-            const Icon = int.icon;
-            return (
-              <motion.div
-                key={int.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: idx * 0.06, duration: 0.45 }}
-                whileHover={{ y: -4 }}
-                className="p-6 rounded-3xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm hover:border-sky-300 hover:shadow-md transition-all"
-              >
-                <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 mb-3.5">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-bold text-slate-900">
-                  {int.title}
-                </h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  {int.description}
-                </p>
-              </motion.div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 6. ONBOARDING */}
-      <section
-        id="onboarding"
-        className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20"
-      >
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-bold uppercase tracking-wider">
-            Onboarding
-          </span>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold text-slate-900">
-            Launch in three steps
-          </h2>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {ONBOARDING_STEPS.map((step, idx) => (
-            <motion.div
-              key={step.num}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ delay: idx * 0.1, duration: 0.5 }}
-              whileHover={{ y: -5 }}
-              className="relative p-6 sm:p-7 rounded-3xl bg-white/92 backdrop-blur-md border border-sky-100 shadow-lg shadow-slate-900/5"
-            >
-              <div className="w-10 h-10 rounded-full bg-gradient-to-r from-sky-600 to-cyan-600 text-white font-extrabold flex items-center justify-center shadow-md mb-4">
-                {step.num}
-              </div>
-              <h3 className="text-lg font-bold text-slate-900">{step.title}</h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                {step.description}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="mt-8 text-center">
-          <a
-            href="/services.html"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 hover:text-sky-800 underline underline-offset-4"
-          >
-            Want us to run it with you? See our services
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-      </section>
-
-      {/* 7. FINAL CTA */}
-      <section className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pb-24 pt-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55 }}
-          className="rounded-3xl bg-slate-950 text-white p-8 sm:p-12 text-center shadow-2xl border border-slate-800"
-        >
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">
-            Ready to see the modules on your own program?
-          </h2>
-          <p className="mt-3 text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
-            We&apos;ll tailor the walkthrough to your frameworks and current
-            gaps.
-          </p>
-          <div className="mt-7">
-            <a
-              href="/contact.html"
-              className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-sky-500 to-emerald-500 text-white font-semibold text-sm sm:text-base shadow-lg hover:scale-[1.03] transition-transform"
-            >
-              Book a demo
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
-          </div>
-        </motion.div>
-      </section>
     </div>
-    <Footer/>
     </>
   );
 }
