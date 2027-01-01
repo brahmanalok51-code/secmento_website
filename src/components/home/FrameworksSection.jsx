@@ -1,14 +1,13 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  CheckSquare,
-  Sparkles,
   ShieldCheck,
   UserCheck,
   Users,
   Lock,
   ScanSearch,
   Database,
+  Layers,
 } from "lucide-react";
 
 const frameworks = [
@@ -17,7 +16,7 @@ const frameworks = [
   { b: "SOC", rest: " 2", label: "SOC 2" },
   { b: "", rest: "GDPR", label: "GDPR" },
   { b: "India DPDP", rest: "", label: "India DPDP" },
-   { b: "+35 More", rest: "", label: "+35 More" },
+  { b: "+35 More", rest: "", label: "+35 More" },
 ];
 
 const highlightedFrameworks = [
@@ -26,7 +25,7 @@ const highlightedFrameworks = [
   "SOC 2",
   "GDPR",
   "India DPDP",
-  "+35 More"
+  "+35 More",
 ];
 
 const mappingByFramework = {
@@ -181,17 +180,18 @@ function getStatusBadge(status) {
   switch (status) {
     case "Covered":
       return {
-        classes: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
+        classes: "bg-emerald-50 text-emerald-700 border-emerald-200",
         dot: "bg-emerald-500",
       };
     case "Evidence missing":
       return {
-        classes: "bg-rose-50 text-rose-700 border-rose-200/80",
+        classes: "bg-rose-50 text-rose-700 border-rose-200",
         dot: "bg-rose-500",
       };
     case "Needs review":
+    default:
       return {
-        classes: "bg-amber-50 text-amber-700 border-amber-200/80",
+        classes: "bg-amber-50 text-amber-700 border-amber-200",
         dot: "bg-amber-500",
       };
   }
@@ -208,213 +208,196 @@ export default function FrameworksSection() {
   const coveredCount = activeMapping.controls.filter(
     (c) => c.status === "Covered"
   ).length;
+  const totalCount = activeMapping.controls.length;
+  const coveragePct = Math.round((coveredCount / totalCount) * 100);
 
   return (
     <section
-      style={{ fontFamily: "'Figtree', sans-serif" }}
-      className="relative overflow-hidden bg-transparent py-16 sm:py-24 -mt-5"
       id="frameworks"
+      style={{ fontFamily: "'Figtree', sans-serif" }}
+      className="relative overflow-hidden pt-10 pb-14 sm:pt-12 sm:pb-16 lg:pt-10 lg:pb-18 bg-gradient-to-b from-slate-50 via-white to-sky-50/40"
     >
-      {/* Ambient floating glows */}
-      <motion.div
-        aria-hidden="true"
-        animate={{
-          x: [0, 18, -12, 0],
-          y: [0, -14, 10, 0],
-          scale: [1, 1.04, 0.98, 1],
-        }}
-        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-12 left-1/2 -z-0 h-72 w-full max-w-7xl -translate-x-1/2 rounded-full bg-sky-200/45 opacity-55 blur-3xl motion-reduce:transform-none"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{ opacity: [0.25, 0.5, 0.25] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute right-1/4 bottom-8 -z-0 h-56 w-full max-w-5xl translate-x-1/4 rounded-full bg-emerald-200/35 blur-3xl motion-reduce:opacity-35"
-      />
+      {/* Subtle Top Border Accent */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-200 to-transparent" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Top Compliance Coverage Header & Chips */}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Top Row: Clean Editorial Header + Framework Switcher */}
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.55, ease: EASE_SMOOTH }}
-          className="text-center"
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45, ease: EASE_SMOOTH }}
+          className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 pb-8 border-b border-slate-200/80"
         >
-       
+          <div className="text-left max-w-xl">
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-semibold tracking-tight text-slate-900 leading-[1.16]">
+              Map once, comply with{" "}
+              <span className="text-sky-600">many</span>
+            </h2>
+            <p className="mt-2 text-sm sm:text-[15.5px] leading-relaxed text-slate-600">
+              A shared control library satisfies overlapping frameworks out of
+              the box.
+            </p>
+          </div>
 
-          <h2 className="mt-4 mb-3 text-2xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-[38px]">
-            Map once, comply with{" "}
-            <span className="bg-gradient-to-r from-sky-600 via-cyan-600 to-teal-600 bg-clip-text text-transparent">
-              many
-            </span>
-          </h2>
-
-          <p className="mx-auto max-w-3xl text-[17px] leading-relaxed text-sky-600 font-semibold">
-            A shared control library satisfies overlapping frameworks out of the
-            box.
-          </p>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-            {frameworks.map((f, index) => {
+          {/* Segmented Tabs */}
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200/90 bg-slate-100/80 p-1 w-fit">
+            {frameworks.map((f) => {
               const isSelected = selectedFramework === f.label;
               const hasLiveDemo = Boolean(mappingByFramework[f.label]);
 
               return (
-                <motion.button
+                <button
                   key={f.label}
                   type="button"
-                  layout
                   aria-pressed={hasLiveDemo ? isSelected : undefined}
                   aria-disabled={!hasLiveDemo || undefined}
-                  initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{
-                    duration: 0.32,
-                    delay: index * 0.035,
-                    ease: EASE_SMOOTH,
-                  }}
-                  whileHover={hasLiveDemo ? { y: -3, scale: 1.03 } : undefined}
-                  whileTap={hasLiveDemo ? { scale: 0.96 } : undefined}
                   onClick={() => {
-                    if (hasLiveDemo) {
-                      setSelectedFramework(f.label);
-                    }
+                    if (hasLiveDemo) setSelectedFramework(f.label);
                   }}
-                  className={`relative inline-flex items-center gap-1.5 rounded-full border px-5 py-2 text-[14px] font-bold shadow-sm backdrop-blur-md transition-colors ${
+                  className={`relative rounded-lg px-3 py-1.5 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap ${
                     isSelected
-                      ? "border-sky-500 text-white shadow-md shadow-sky-500/25"
+                      ? "text-slate-900"
                       : hasLiveDemo
-                      ? "border-white/85 bg-white/85 text-slate-900 hover:border-sky-400 hover:bg-white"
-                      : "border-white/70 bg-white/65 text-slate-700"
+                      ? "text-slate-600 hover:text-slate-900"
+                      : "text-slate-400 cursor-default"
                   } ${hasLiveDemo ? "cursor-pointer" : "cursor-default"}`}
                 >
                   {isSelected && (
                     <motion.span
-                      layoutId="frameworkActivePill"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 -z-0 rounded-full bg-gradient-to-r from-sky-600 to-cyan-600"
+                      layoutId="frameworkActiveTab"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                      className="absolute inset-0 rounded-lg bg-white shadow-sm border border-slate-200/70"
                     />
                   )}
                   <span className="relative z-10">
                     {f.b && (
-                      <b className={isSelected ? "text-sky-100" : "text-sky-600"}>
+                      <b className={isSelected ? "text-sky-600" : "font-semibold"}>
                         {f.b}
                       </b>
                     )}
                     {f.rest}
                   </span>
-                </motion.button>
+                </button>
               );
             })}
           </div>
         </motion.div>
 
-        {/* GRC Platform + Audit Assistance & LOKO Live Control Mapping */}
+        {/* Main Split Layout (No Heavy Outer Box) */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.6, delay: 0.08, ease: EASE_SMOOTH }}
-          className="mt-12 grid items-stretch gap-7 rounded-3xl border border-slate-200/85 bg-white/90 p-6 shadow-xl shadow-slate-900/5 backdrop-blur-xl sm:p-9 lg:grid-cols-12"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.05, ease: EASE_SMOOTH }}
+          className="mt-8 grid items-start gap-8 lg:gap-12 lg:grid-cols-12"
         >
-          {/* Left Column */}
-          <div className="flex flex-col justify-between lg:col-span-6 lg:pr-3">
-            <div>
-              <motion.div
-                whileHover={{ x: 2 }}
-                className="inline-flex items-center gap-2 rounded-full border border-sky-200/80 bg-sky-50 px-3.5 py-1 text-xs font-bold tracking-wider text-sky-700 uppercase"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
-                GRC PLATFORM + AUDIT ASSISTANCE
-              </motion.div>
-
-              <h3 className="mt-4 text-2xl leading-snug font-extrabold tracking-tight text-slate-900 sm:text-[30px]">
-                Compliance software and the experts to pass your audit
-              </h3>
-
-              <p className="mt-3 text-[15.5px] font-semibold leading-relaxed text-slate-800">
-                SecMento brings audits, controls, risk, vendors, vulnerabilities
-                and privacy into one evidence-backed workspace. And when you want
-                hands-on help, our consultants run the audit with you inside
-                the same platform your team keeps afterward.
-              </p>
-
-              {/* Core Highlighted Frameworks Pills */}
-              <div className="mt-6 flex flex-wrap gap-2">
-                {highlightedFrameworks.map((item) => {
-                  const active = selectedFramework === item;
-                  return (
-                    <motion.button
-                      key={item}
-                      type="button"
-                      aria-pressed={active}
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.96 }}
-                      onClick={() => setSelectedFramework(item)}
-                      className={`cursor-pointer rounded-lg border px-3.5 py-1.5 text-xs font-bold transition-all ${
-                        active
-                          ? "border-sky-600 bg-sky-600 text-white shadow-sm shadow-sky-600/25"
-                          : "border-slate-200 bg-slate-50/95 text-slate-700 hover:border-sky-300 hover:bg-sky-50/70"
-                      }`}
-                    >
-                      {item}
-                    </motion.button>
-                  );
-                })}
-              </div>
+          {/* Left Column: Clean Editorial Info */}
+          <div className="lg:col-span-5 flex flex-col justify-between pt-1">
+            <div className="inline-flex w-fit items-center gap-2 rounded-md border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-semibold tracking-[0.06em] text-sky-700 uppercase">
+              <Layers className="h-3.5 w-3.5 text-sky-600" />
+              GRC PLATFORM + AUDIT ASSISTANCE
             </div>
 
+            <h3 className="mt-4 text-xl sm:text-2xl lg:text-[26px] leading-[1.26] font-semibold tracking-tight text-slate-900">
+              Compliance software and the experts to pass your audit
+            </h3>
+
+            <p className="mt-3 text-sm sm:text-[15px] leading-[1.7] text-slate-600">
+              SecMento brings audits, controls, risk, vendors, vulnerabilities
+              and privacy into one evidence-backed workspace. And when you want
+              hands-on help, our consultants run the audit with you inside the
+              same platform your team keeps afterward.
+            </p>
+
+            {/* Clean Framework Pills */}
+            <div className="mt-6 flex flex-wrap gap-2">
+              {highlightedFrameworks.map((item) => {
+                const hasLiveDemo = Boolean(mappingByFramework[item]);
+                const active = selectedFramework === item;
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={hasLiveDemo ? active : undefined}
+                    aria-disabled={!hasLiveDemo || undefined}
+                    onClick={() => {
+                      if (hasLiveDemo) setSelectedFramework(item);
+                    }}
+                    className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                      active
+                        ? "border-sky-600 bg-sky-600 text-white shadow-sm"
+                        : hasLiveDemo
+                        ? "border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:text-sky-700 cursor-pointer"
+                        : "border-slate-200/80 bg-slate-50 text-slate-500 cursor-default"
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Right Column: Animated LOKO Live Control Mapping Card */}
-          <div className="lg:col-span-6">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-800/90 bg-slate-950 p-5 text-white shadow-xl ring-1 ring-white/5 sm:p-6">
-              <div>
-                {/* Header bar */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
-                  <div className="flex items-center gap-2">
-                    <span className="relative flex h-2.5 w-2.5">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
-                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                    </span>
-                    <span className="text-xs font-bold tracking-wider text-sky-300 uppercase">
-                      LOKO · LIVE CONTROL MAPPING
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
-                      {coveredCount}/{activeMapping.controls.length} covered
-                    </span>
-                    <motion.span
-                      key={selectedFramework}
-                      initial={{ opacity: 0, scale: 0.92 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.2 }}
-                      className="rounded-md bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-slate-200"
-                    >
-                      {selectedFramework}
-                    </motion.span>
-                  </div>
+          {/* Right Column: Clean Light-Theme Live Control Mapping Panel */}
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl border border-slate-200/90 bg-white shadow-[0_20px_50px_-28px_rgba(15,23,42,0.16)] overflow-hidden">
+              {/* Top Bar */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-4 sm:px-6 py-4 bg-slate-50/80 border-b border-slate-200/80">
+                <div className="flex items-center gap-2">
+                
+                  <span className="text-[11px] sm:text-xs font-semibold tracking-[0.08em] text-slate-700 uppercase">
+                    LOKO · LIVE CONTROL MAPPING
+                  </span>
                 </div>
 
-                {/* Animated Prompt & Mapped Controls */}
+                <div className="flex items-center gap-2">
+                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                    {coveredCount}/{totalCount} covered
+                  </span>
+                  <motion.span
+                    key={selectedFramework}
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.2 }}
+                    className="rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700"
+                  >
+                    {selectedFramework}
+                  </motion.span>
+                </div>
+              </div>
+
+              {/* Coverage Progress Line */}
+              <div className="h-1 w-full bg-slate-100">
+                <motion.div
+                  initial={false}
+                  animate={{ width: `${coveragePct}%` }}
+                  transition={{ duration: 0.45, ease: EASE_SMOOTH }}
+                  className="h-full bg-gradient-to-r from-sky-500 to-emerald-500"
+                />
+              </div>
+
+              {/* Body */}
+              <div className="p-4 sm:p-6">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={selectedFramework}
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.26, ease: EASE_SMOOTH }}
-                    className="mt-4"
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.22, ease: EASE_SMOOTH }}
                   >
-                    <div className="rounded-xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5 text-sm font-medium text-slate-100 italic">
+                    {/* Prompt Row */}
+                    <div className="rounded-xl border border-sky-100 bg-sky-50/60 px-4 py-3 text-xs sm:text-sm font-medium text-slate-700 italic">
                       “{activeMapping.prompt}”
                     </div>
 
-                    <div className="mt-3.5 space-y-2">
+                    {/* Control Table Rows */}
+                    <div className="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-200/80 overflow-hidden">
                       {activeMapping.controls.map((ctrl, idx) => {
                         const Icon = ctrl.icon;
                         const badge = getStatusBadge(ctrl.status);
@@ -422,28 +405,29 @@ export default function FrameworksSection() {
                         return (
                           <motion.div
                             key={ctrl.code}
-                            initial={{ opacity: 0, x: -10 }}
+                            initial={{ opacity: 0, x: -6 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{
-                              duration: 0.24,
-                              delay: idx * 0.055,
+                              duration: 0.2,
+                              delay: idx * 0.04,
                               ease: EASE_SMOOTH,
                             }}
-                            whileHover={{ x: 4 }}
-                            className="group flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 transition-colors hover:border-sky-400/35 hover:bg-white/[0.09]"
+                            className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 bg-white px-4 py-3 transition-colors hover:bg-slate-50/90"
                           >
-                            <div className="flex min-w-0 items-center gap-2.5">
-                              <Icon className="h-4 w-4 shrink-0 text-sky-400 transition-transform duration-200 group-hover:scale-110" />
-                              <span className="shrink-0 font-mono text-xs font-bold text-sky-300">
+                            <div className="flex min-w-0 items-center gap-3">
+                              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-sky-600">
+                                <Icon className="h-4 w-4" />
+                              </div>
+                              <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
                                 {ctrl.code}
                               </span>
-                              <span className="truncate text-sm font-medium text-slate-100">
+                              <span className="truncate text-xs sm:text-sm font-medium text-slate-900">
                                 {ctrl.title}
                               </span>
                             </div>
 
                             <span
-                              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${badge.classes}`}
+                              className={`inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${badge.classes}`}
                             >
                               <span
                                 className={`h-1.5 w-1.5 rounded-full ${badge.dot}`}
@@ -456,15 +440,15 @@ export default function FrameworksSection() {
                     </div>
                   </motion.div>
                 </AnimatePresence>
-              </div>
 
-              {/* Human-in-the-loop footer */}
-              <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3.5 text-xs text-slate-300">
-                <UserCheck className="h-4 w-4 shrink-0 text-emerald-400" />
-                <span>
-                  Suggestions only a human approves before anything is marked
-                  compliant.
-                </span>
+                {/* Footer */}
+                <div className="mt-4 flex items-start sm:items-center gap-2 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                  <UserCheck className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5 sm:mt-0" />
+                  <span>
+                    Suggestions only a human approves before anything is marked
+                    compliant.
+                  </span>
+                </div>
               </div>
             </div>
           </div>
