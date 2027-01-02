@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -152,6 +152,17 @@ const SLIDES = [
 export default function AuditHeroSlider() {
   const [current, setCurrent] = useState(0);
 
+  useEffect(() => {
+    SLIDES.forEach((slide) => {
+      const loader = new Image();
+      loader.decoding = "sync";
+      loader.src = slide.image;
+      if (typeof loader.decode === "function") {
+        loader.decode().catch(() => {});
+      }
+    });
+  }, []);
+
   const nextSlide = () => setCurrent((prev) => (prev + 1) % SLIDES.length);
   const prevSlide = () =>
     setCurrent((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
@@ -163,25 +174,36 @@ export default function AuditHeroSlider() {
       style={{ fontFamily: "'Figtree', sans-serif" }}
       className="relative w-full h-[calc(100vh-4.5rem)] min-h-[560px] max-h-[820px] bg-slate-50 text-slate-900 overflow-hidden flex items-center mt-25"
     >
-      {/* Background Sliding Images with Soft Light Overlay */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeSlide.id}
-          initial={{ opacity: 0, scale: 1.06, x: 30 }}
-          animate={{ opacity: 1, scale: 1, x: 0 }}
-          exit={{ opacity: 0, scale: 1.02, x: -30 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 z-0"
-        >
-          <img
-            src={activeSlide.image}
-            alt={activeSlide.title}
-            className="w-full h-full object-cover object-center opacity-20"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-slate-50/55" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-transparent to-white/60" />
-        </motion.div>
-      </AnimatePresence>
+      {/* Background Sliding Images with Soft Light Overlay (Pre-mounted for instant swap) */}
+      <div className="absolute inset-0 z-0">
+        {SLIDES.map((slide, index) => {
+          const isActive = index === current;
+          return (
+            <motion.div
+              key={slide.id}
+              initial={false}
+              animate={{
+                opacity: isActive ? 1 : 0,
+                scale: isActive ? 1 : 1.03,
+              }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              style={{ pointerEvents: "none" }}
+              className={`absolute inset-0 ${isActive ? "z-10" : "z-0"}`}
+            >
+              <img
+                src={slide.image}
+                alt={slide.title}
+                loading="eager"
+                decoding="sync"
+                fetchPriority={index === 0 ? "high" : "auto"}
+                className="w-full h-full object-cover object-center opacity-20"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-slate-50/55" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-transparent to-white/60" />
+            </motion.div>
+          );
+        })}
+      </div>
 
       {/* Subtle Soft Pastel Ambient Glows */}
       <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-emerald-200/40 rounded-full blur-[120px] z-0" />
@@ -197,7 +219,7 @@ export default function AuditHeroSlider() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
             >
               {/* Dynamic Headline */}
               <h1 className="text-xl sm:text-2xl lg:text-[28px] xl:text-[31px] font-extrabold leading-tight tracking-tight text-slate-900 mb-3 lg:whitespace-nowrap">
@@ -251,48 +273,60 @@ export default function AuditHeroSlider() {
 
         {/* Right: Sliding Image Card Preview + Floating Light Glass Stat */}
         <div className="lg:col-span-5 relative hidden md:block">
-          <AnimatePresence mode="wait">
+          <div className="relative">
+            {/* Framed Sliding Image (Pre-mounted for instant swap) */}
+            <div className="relative rounded-2xl overflow-hidden border-4 border-white shadow-xl shadow-slate-900/15 aspect-[16/11] max-h-[320px] w-full bg-white">
+              {SLIDES.map((slide, index) => {
+                const isActive = index === current;
+                return (
+                  <motion.div
+                    key={slide.id}
+                    initial={false}
+                    animate={{
+                      opacity: isActive ? 1 : 0,
+                      scale: isActive ? 1 : 1.03,
+                    }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    style={{ pointerEvents: isActive ? "auto" : "none" }}
+                    className={`absolute inset-0 ${isActive ? "z-10" : "z-0"}`}
+                  >
+                    <img
+                      src={slide.image}
+                      alt={slide.title}
+                      loading="eager"
+                      decoding="sync"
+                      fetchPriority={index === 0 ? "high" : "auto"}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                      <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-white text-slate-800 shadow-sm">
+                        0{slide.id} / 0{SLIDES.length} — Live Assurance
+                      </span>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Floating Light Glass Stat Badge */}
             <motion.div
               key={activeSlide.id}
-              initial={{ opacity: 0, x: 50, scale: 0.96 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: -50, scale: 0.96 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="relative"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="absolute -bottom-4 -left-4 z-20 px-4 py-3 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200 shadow-lg shadow-slate-900/10"
             >
-              {/* Framed Sliding Image */}
-              <div className="relative rounded-2xl overflow-hidden border-4 border-white shadow-xl shadow-slate-900/15 aspect-[16/11] max-h-[320px] w-full bg-white">
-                <img
-                  src={activeSlide.image}
-                  alt={activeSlide.title}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-white text-slate-800 shadow-sm">
-                    0{activeSlide.id} / 0{SLIDES.length} — Live Assurance
-                  </span>
-                </div>
-              </div>
-
-              {/* Floating Light Glass Stat Badge */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.4 }}
-                className="absolute -bottom-4 -left-4 px-4 py-3 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200 shadow-lg shadow-slate-900/10"
+              <div
+                className={`text-2xl font-extrabold bg-gradient-to-r ${activeSlide.accent} bg-clip-text text-transparent`}
               >
-                <div
-                  className={`text-2xl font-extrabold bg-gradient-to-r ${activeSlide.accent} bg-clip-text text-transparent`}
-                >
-                  {activeSlide.statValue}
-                </div>
-                <div className="text-[11px] text-slate-600 font-semibold mt-0.5">
-                  {activeSlide.statLabel}
-                </div>
-              </motion.div>
+                {activeSlide.statValue}
+              </div>
+              <div className="text-[11px] text-slate-600 font-semibold mt-0.5">
+                {activeSlide.statLabel}
+              </div>
             </motion.div>
-          </AnimatePresence>
+          </div>
         </div>
       </div>
 

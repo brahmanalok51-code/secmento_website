@@ -19,7 +19,7 @@ import {
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import PageLoader from "../components/PageLoader";
-import SecMento3DBackground from "../components/SecMento3DBackground";
+
 
 import contact1Img from "../assets/contact-1.svg";
 
@@ -101,10 +101,6 @@ export default function Contact() {
         className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-sky-400 via-sky-600 to-cyan-500 origin-left z-[60] pointer-events-none"
       />
 
-      {/* Background 3D Layer — balanced visibility behind translucent surfaces */}
-      <div className="fixed inset-0 z-0 pointer-events-none opacity-90">
-        <SecMento3DBackground />
-      </div>
 
       {/* Floating Header */}
       <div className="relative z-50">
@@ -380,7 +376,7 @@ export default function Contact() {
                   >
                     <div className="mb-2">
                       <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                        <Sparkles className="w-5 h-5 text-sky-500" /> Request an audit walkthrough
+                        Connect With us
                       </h2>
                       <p className="text-sm text-slate-500 mt-1">
                         Share your target frameworks, timeline, and evidence goals.
@@ -448,7 +444,7 @@ export default function Contact() {
                       type="submit"
                       className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-slate-900 hover:bg-sky-600 text-white font-semibold transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      Send Audit Request <Send className="w-4 h-4" />
+                      Send Message <Send className="w-4 h-4" />
                     </motion.button>
                   </motion.form>
                 )}
